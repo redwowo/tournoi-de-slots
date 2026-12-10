@@ -484,13 +484,82 @@ h1 img {
   border-radius: 8px;
 }
 
-/* Style spécifique pour le trophée dans la carte Tournoi */
-.mode-card-icon img[src="trophee.png"],
-.mode-card-icon img[src="/trophee.png"] {
-  width: auto;
-  height: 160px;
-  max-width: 100%;
-  object-fit: contain;
+/* Cartes Tournoi et Bonus Hunt : image en plein fond, intégrée à la carte.
+   L'image couvre tout le carré, un dégradé sombre en bas rend le
+   titre et la description lisibles. Plus de rectangle posé sur la carte. */
+.mode-card--cover {
+  padding: 0;
+  justify-content: flex-end;
+  align-items: stretch;
+  text-align: left;
+  min-height: 340px;
+}
+
+.mode-card--cover .mode-card-icon {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.mode-card--cover .mode-card-icon img[src="bonus-hunt.png"],
+.mode-card--cover .mode-card-icon img[src="/bonus-hunt.png"],
+.mode-card--cover .mode-card-icon img[src="tournoi.png"],
+.mode-card--cover .mode-card-icon img[src="/tournoi.png"] {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+
+.mode-card--cover::before {
+  z-index: 3;
+}
+
+.mode-card--cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.05) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mode-card--cover .mode-card-title,
+.mode-card--cover .mode-card-description {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.mode-card--cover .mode-card-title {
+  margin-bottom: 0.5rem;
+}
+
+.mode-card--cover .mode-card-description {
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+.mode-card.mode-card--cover:hover .mode-card-icon {
+  transform: none;
+}
+
+.mode-card.mode-card--cover:hover .mode-card-icon img[src="bonus-hunt.png"],
+.mode-card.mode-card--cover:hover .mode-card-icon img[src="/bonus-hunt.png"],
+.mode-card.mode-card--cover:hover .mode-card-icon img[src="tournoi.png"],
+.mode-card.mode-card--cover:hover .mode-card-icon img[src="/tournoi.png"] {
+  transform: scale(1.05);
+}
+
+.mode-card.mode-card--cover:hover .mode-card-description {
+  color: #fff;
 }
 
 .mode-card:hover .mode-card-icon {
@@ -499,7 +568,9 @@ h1 img {
 
 /* Surcharge du scale pour l'image bonushuntimage.png au survol */
 .mode-card:hover .mode-card-icon img[src="bonushuntimage.png"],
-.mode-card:hover .mode-card-icon img[src="/bonushuntimage.png"] {
+.mode-card:hover .mode-card-icon img[src="/bonushuntimage.png"],
+.mode-card:hover .mode-card-icon img[src="bonus-hunt.png"],
+.mode-card:hover .mode-card-icon img[src="/bonus-hunt.png"] {
   transform: scale(1.05);
 }
 
