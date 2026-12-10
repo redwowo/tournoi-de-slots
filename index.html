@@ -25,46 +25,40 @@
     <script src="/config/categories.js"></script>
     <script src="/shared/escape-html.js"></script>
     <script src="/theme-manager.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/theme-redesign.css">
 </head>
 <body>
     
 
-    <!-- Accueil : deux portes vers les deux modes -->
-    <main class="home">
-        <div class="home-top">
-            <img src="/sept.png" alt="" width="34" height="34">
-            Tournoi de Slots
-        </div>
+    <!-- Menu de sélection du mode -->
+    <div class="mode-selection-screen">
+        <div class="mode-selection-container">
+            <div class="mode-selection-content">
+                <h1 class="mode-selection-title">
+                    <img src="/sept.png" alt="Slot Machine" width="48" height="48">
+                    Tournoi de Slots
+                    <img src="/sept.png" alt="Slot Machine" width="48" height="48">
+                </h1>
 
-        <section class="home-hero">
-            <h1 class="home-title">Le tournoi <span>des machines</span></h1>
-            <p class="home-lead">Tire des slots au hasard et monte un bracket, ou ouvre tes bonus un par un et garde l'historique de chaque session.</p>
-        </section>
+                <div class="mode-cards">
+                    <a href="/tournoi" class="mode-card mode-card--cover">
+                        <div class="mode-card-icon">
+                            <img src="/tournoi.png" alt="Trophée Tournoi">
+                        </div>
+                        <h3 class="mode-card-title">Tournoi</h3>
+                        <p class="mode-card-description">Mode compétitif avec gestion de tournoi</p>
+                    </a>
 
-        <div class="home-doors">
-            <a href="/tournoi" class="door">
-                <div class="door-window"><img src="/tournoi.png" alt="Un trophée sur un podium entouré de machines à sous"></div>
-                <div class="door-body">
-                    <h2 class="door-title">Tournoi</h2>
-                    <p class="door-text">Ajoute tes slots, tire-les au sort et fais avancer le bracket jusqu'au vainqueur.</p>
-                    <span class="door-go">Lancer un tournoi</span>
+                    <a href="/bonus-hunt" class="mode-card mode-card--cover">
+                        <div class="mode-card-icon">
+                            <img src="/bonus-hunt.png" alt="Bonus Hunt">
+                        </div>
+                        <h3 class="mode-card-title">Bonus-Hunt</h3>
+                        <p class="mode-card-description">Tracker de bonus hunt</p>
+                    </a>
                 </div>
-            </a>
-
-            <a href="/bonus-hunt" class="door">
-                <div class="door-window"><img src="/bonus-hunt.png" alt="Tableau de suivi d'un bonus hunt"></div>
-                <div class="door-body">
-                    <h2 class="door-title">Bonus Hunt</h2>
-                    <p class="door-text">Enregistre tes bonus, ouvre-les un par un et suis ton gain total en direct.</p>
-                    <span class="door-go">Ouvrir une session</span>
-                </div>
-            </a>
+            </div>
         </div>
-
-        <div class="home-foot"><a href="/tournois">Voir les tournois en cours</a></div>
-    </main>
+    </div>
 
     <div class="toast-container" id="toastContainer"></div>
 

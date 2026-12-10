@@ -13,7 +13,7 @@
   --eliminated-color: red;
   --victory-bg: gold;
   --overlay-bg: rgba(0, 0, 0, 0.8);
-  --heading-color: #241540;
+  --heading-color: #1e293b;
   --muted-text: #666;
   --success-color: #10b981;
   --success-bg: #d1fae5;
@@ -27,23 +27,23 @@
   --warning-color: #f59e0b;
   --warning-bg: #fef3c7;
   --warning-text: #92400e;
-  --category-bg: #f3b93c;
+  --category-bg: #3b82f6;
   --category-text: white;
   --nolimit-category-bg: #ef4444;
-  --hacksaw-category-bg: #f3b93c;
+  --hacksaw-category-bg: #3b82f6;
   --pragmatic-category-bg: #8e44ad;
   --bgaming-category-bg: #16a085;
 
   /* Nouvelles variables pour le dialogue de sélection aléatoire */
-  --primary-color: #f3b93c;
-  --primary_hover: #ffd069;
+  --primary-color: #3b82f6;
+  --primary_hover: #2563eb;
   --card-radius: 0.75rem;
   --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   --animation-duration: 0.3s;
-  --slot-result-bg: rgba(243, 185, 60, 0.1);
-  --slot-result-border: rgba(243, 185, 60, 0.3);
+  --slot-result-bg: rgba(59, 130, 246, 0.1);
+  --slot-result-border: rgba(59, 130, 246, 0.3);
   --radio-size: 1.25rem;
-  --radio-checked-bg: #f3b93c;
+  --radio-checked-bg: #3b82f6;
   --radio-border: #d1d5db;
   --scrollbar-bg: #f1f1f1;
   --scrollbar-thumb: #b0b0b0;
@@ -51,12 +51,12 @@
   --scrollbar-track: #e2e8f0;
 
   /* Bonus Hunt Gaming Colors - Light Mode */
-  --bonus-cyan: #f3b93c;
-  --bonus-purple: #e23ca8;
+  --bonus-cyan: #06b6d4;
+  --bonus-purple: #a855f7;
   --bonus-pink: #ec4899;
   --bonus-orange: #f97316;
   --bonus-border: #d1d5db;
-  --bonus-glow: rgba(243, 185, 60, 0.3);
+  --bonus-glow: rgba(6, 182, 212, 0.3);
 }
 
 .dark {
@@ -88,13 +88,13 @@
   --warning-bg: rgba(245, 158, 11, 0.2);
   --warning-text: #fef3c7;
   --nolimit-category-bg: #ef4444;
-  --hacksaw-category-bg: #f3b93c;
+  --hacksaw-category-bg: #3b82f6;
   --pragmatic-category-bg: #8e44ad;
   --bgaming-category-bg: #16a085;
 
   /* Nouvelles variables pour le dialogue de sélection aléatoire en mode sombre */
-  --slot-result-bg: rgba(243, 185, 60, 0.15);
-  --slot-result-border: rgba(243, 185, 60, 0.4);
+  --slot-result-bg: rgba(59, 130, 246, 0.15);
+  --slot-result-border: rgba(59, 130, 246, 0.4);
   --radio-border: #555;
   --scrollbar-bg: #232323;
   --scrollbar-thumb: #888;
@@ -102,12 +102,12 @@
   --scrollbar-track: #232323;
 
   /* Bonus Hunt Gaming Colors - Dark Mode */
-  --bonus-cyan: #f3b93c;
+  --bonus-cyan: #22d3ee;
   --bonus-purple: #d946ef;
   --bonus-pink: #ec4899;
   --bonus-orange: #fb923c;
   --bonus-border: #444;
-  --bonus-glow: rgba(243, 185, 60, 0.2);
+  --bonus-glow: rgba(34, 211, 238, 0.2);
 }
 
 /* Custom Scrollbars */

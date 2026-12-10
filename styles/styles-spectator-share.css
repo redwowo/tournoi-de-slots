@@ -296,7 +296,7 @@
 }
 
 html.dark body, body.dark {
-  background: radial-gradient(circle at 50% 0%, #2a1450 0%, #1a0f2e 45%, #120a1f 100%) fixed !important;
+  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 45%, #090d16 100%) fixed !important;
 }
 /* Tactile Micro-Interactions on Buttons */
 button, .btn, .btn-primary, .btn-outline, .btn-add, .btn-success, .btn-danger, .btn-accepter, .btn-refuser {
@@ -351,7 +351,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 
 /* Header */
 .bonus-hunt-header {
-  background: #160c28;
+  background: #132431;
   border-bottom: 1px solid var(--bonus-border);
   padding: 0.85rem 2rem;
   display: flex;
@@ -372,7 +372,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background: #321d57;
+  background: #213743;
   border: 1px solid var(--bonus-border);
   display: flex;
   align-items: center;
@@ -383,7 +383,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 }
 
 .header-left .back-button:hover {
-  background: #4a3377;
+  background: #2f4553;
   border-color: #3e5a6d;
 }
 
@@ -391,7 +391,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #1a0f2e;
+  background: #0f212e;
   border: 1px solid var(--bonus-border);
   padding: 0.3rem 0.75rem;
   border-radius: 8px;
@@ -449,7 +449,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
   border-radius: 10px;
   padding: 0.6rem 1rem;
   border: 1px solid var(--bonus-border);
-  background: #241540;
+  background: #1a2c38;
   color: var(--bonus-muted);
   display: flex;
   align-items: center;
@@ -464,10 +464,10 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 }
 
 .neon-stepper .step.active {
-  background: #321d57;
+  background: #213743;
   border-color: var(--bonus-cyan);
   color: #ffffff;
-  box-shadow: 0 4px 15px rgba(243, 185, 60, 0.25);
+  box-shadow: 0 4px 15px rgba(20, 117, 225, 0.25);
 }
 
 /* KPI Dashboard (when active) */
@@ -534,7 +534,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
   gap: 1rem;
   padding: 0.85rem 1rem;
   border-radius: 10px;
-  background: #321d57;
+  background: #213743;
   border: 1px solid var(--bonus-border);
   margin-bottom: 0.5rem;
 }
@@ -554,7 +554,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #241540;
+  background: #1a2c38;
   border: 1px solid var(--bonus-border);
   display: inline-flex;
   align-items: center;
@@ -571,7 +571,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 }
 
 .icon-button:hover {
-  background: #4a3377;
+  background: #2f4553;
   color: #ffffff;
 }
 
@@ -636,7 +636,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 }
 
 .session-summary-card {
-  background: #321d57;
+  background: #213743;
   border: 1px solid var(--bonus-border);
   border-radius: 12px;
   padding: 1.25rem;
@@ -658,7 +658,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
 }
 
 .summary-pills span {
-  background: #241540;
+  background: #1a2c38;
   border: 1px solid var(--bonus-border);
   padding: 0.4rem 0.85rem;
   border-radius: 8px;
@@ -682,7 +682,7 @@ button:active, .btn:active, .btn-primary:active, .btn-outline:active, .btn-add:a
    PERMANENT 100% DARK THEME EVERYWHERE
    ========================================= */
 html, body {
-  background: radial-gradient(circle at 50% 0%, #2a1450 0%, #1a0f2e 45%, #120a1f 100%) fixed !important;
+  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 45%, #090d16 100%) fixed !important;
   color: #e6edf3 !important;
 }
 

@@ -31,11 +31,11 @@
 }
 
 html.dark .admin-button {
-  background: linear-gradient(135deg, #f3b93c 0%, #c98a12 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 html.light .admin-button {
-  background: linear-gradient(135deg, #f3b93c 0%, #c98a12 100%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 /* Auth Modal */
@@ -135,7 +135,7 @@ html.light .admin-button {
 .admin-code-input:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(243, 185, 60, 0.1);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .admin-auth-error {
@@ -333,7 +333,7 @@ html.light .admin-button {
 
 .admin-stat-card:hover {
   border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(243, 185, 60, 0.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
 }
 
 .admin-stat-label {
@@ -566,7 +566,7 @@ tbody tr:hover {
 
 .admin-checkbox:hover:not(:checked) {
   border-color: var(--primary-color);
-  background: rgba(243, 185, 60, 0.05);
+  background: rgba(102, 126, 234, 0.05);
 }
 
 .admin-checkbox:focus {
@@ -581,12 +581,12 @@ thead th .admin-checkbox {
 
 /* Table row selection */
 tbody tr.selected {
-  background: rgba(243, 185, 60, 0.1) !important;
+  background: rgba(102, 126, 234, 0.1) !important;
   border-left: 3px solid var(--primary-color);
 }
 
 tbody tr.selected:hover {
-  background: rgba(243, 185, 60, 0.2) !important;
+  background: rgba(102, 126, 234, 0.2) !important;
 }
 
 /* Animation for bulk actions */
@@ -751,7 +751,7 @@ tbody tr.selected:hover {
 .admin-form-select:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(243, 185, 60, 0.1);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .admin-form-textarea {
@@ -1283,7 +1283,7 @@ html.light {
   --btn-text: #1a1a1a;
   --btn-hover-bg: #e0e0e0;
   --secondary-btn-bg: #f0f0f0;
-  --primary-color: #f3b93c;
+  --primary-color: #667eea;
 }
 
 /* Theme Variables - Dark */
@@ -1304,7 +1304,7 @@ html.dark {
   --btn-text: #ffffff;
   --btn-hover-bg: #323232;
   --secondary-btn-bg: #252525;
-  --primary-color: #f3b93c;
+  --primary-color: #667eea;
 }
 
 /* Accordion / panels */
@@ -1331,7 +1331,7 @@ html.dark {
 }
 
 .admin-accordion > summary:hover {
-  background: rgba(243, 185, 60, 0.08);
+  background: rgba(102, 126, 234, 0.08);
 }
 
 .admin-accordion-content {
