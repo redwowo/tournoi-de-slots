@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Tournoi de Slots — refonte visuelle
+   Chargée EN DERNIER sur toutes les pages : elle redéfinit les couleurs
+   (variables) puis affine boutons, champs, cartes, fenêtres et accueil.
+   Aucune logique JS n'est touchée.
+   Palette : prune de salle de casino, laiton doré, magenta du projecteur.
+   ========================================================================== */
+
+:root, .dark, html.dark {
+  /* Palette de base */
+  --ink: #120a1f;
+  --plum-900: #1a0f2e;
+  --plum-800: #241540;
+  --plum-700: #321d57;
+  --plum-600: #432a73;
+  --line: #4a3377;
+  --brass: #f3b93c;
+  --brass-deep: #c98a12;
+  --brass-soft: rgba(243, 185, 60, 0.14);
+  --spot: #e23ca8;
+  --ivory: #f6efe2;
+  --lilac: #b8a9d9;
+  --win: #3ddc97;
+  --loss: #ff5470;
+
+  /* Variables historiques du site → nouvelle palette */
+  --bg-color: var(--ink);
+  --text-color: var(--ivory);
+  --card-bg: var(--plum-800);
+  --border-color: var(--line);
+  --item-bg: var(--plum-700);
+  --shadow-color: rgba(8, 3, 18, 0.55);
+  --btn-bg: var(--brass);
+  --btn-text: #1b1002;
+  --btn-hover: #ffd069;
+  --btn-disabled: #4b3d66;
+  --heading-color: var(--ivory);
+  --muted-text: var(--lilac);
+  --primary-color: var(--brass);
+  --primary_hover: #ffd069;
+  --success-color: var(--win);
+  --success-bg: rgba(61, 220, 151, 0.16);
+  --success-text: #c9f7e2;
+  --warning-color: var(--brass);
+  --warning-bg: var(--brass-soft);
+  --warning-text: #ffe7ac;
+  --eliminated-color: var(--loss);
+  --victory-bg: var(--brass);
+  --overlay-bg: rgba(10, 4, 20, 0.88);
+  --toast-bg: rgba(36, 21, 64, 0.97);
+  --toast-error-bg: rgba(255, 84, 112, 0.18);
+  --toast-error-border: var(--loss);
+  --toast-success-bg: rgba(61, 220, 151, 0.16);
+  --toast-success-border: var(--win);
+  --slot-result-bg: var(--brass-soft);
+  --slot-result-border: rgba(243, 185, 60, 0.45);
+  --radio-checked-bg: var(--brass);
+  --radio-border: var(--line);
+  --scrollbar-bg: var(--plum-900);
+  --scrollbar-thumb: var(--plum-600);
+  --scrollbar-thumb-hover: var(--brass-deep);
+  --scrollbar-track: var(--plum-900);
+  --card-radius: 14px;
+  --card-shadow: 0 18px 40px rgba(8, 3, 18, 0.5);
+
+  /* Bonus hunt */
+  --bonus-bg: var(--ink);
+  --bonus-sidebar: #160c28;
+  --bonus-panel: var(--plum-800);
+  --bonus-card: var(--plum-700);
+  --bonus-border: var(--line);
+  --bonus-text: var(--ivory);
+  --bonus-muted: var(--lilac);
+  --bonus-cyan: var(--brass);
+  --bonus-purple: var(--spot);
+  --bonus-pink: var(--spot);
+  --bonus-orange: #ff9a3c;
+  --bonus-success: var(--win);
+  --bonus-danger: var(--loss);
+  --bonus-highlight: var(--brass);
+  --bonus-glow: rgba(243, 185, 60, 0.22);
+
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Figtree', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ---------- Typographie ---------- */
+html body, html body button, html body input, html body select, html body textarea {
+  font-family: var(--font-body);
+}
+html body {
+  background:
+    radial-gradient(1100px 520px at 50% -140px, rgba(226, 60, 168, 0.20), transparent 70%),
+    var(--ink);
+  background-attachment: fixed;
+  color: var(--ivory);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, h4,
+.gaming-title, .page-title, .mode-card-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ivory);
+}
+h1 { font-weight: 800; }
+h2, h3 { font-weight: 700; }
+p, li { max-width: 72ch; }
+.sidebar p, .sidebar li, .modal p, .dialog p, td, th { max-width: none; }
+
+::selection { background: var(--brass); color: #1b1002; }
+
+/* Focus clavier bien visible */
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---------- Boutons ---------- */
+html body .btn, html body .btn-primary, html body .btn-outline, html body .btn-add,
+html body .btn-danger, html body .btn-success, html body .btn-warning,
+html body .btn-accepter, html body .btn-refuser, html body .btn-gris {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 10px;
+  transition: transform .15s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+html body .btn-primary, html body .btn-add, html body .btn-accepter,
+html body .btn.btn-primary {
+  background: linear-gradient(180deg, #ffd069 0%, var(--brass) 55%, var(--brass-deep) 100%);
+  color: #1b1002;
+  border: 1px solid #ffdf94;
+  box-shadow: 0 2px 0 #8a5a05, 0 10px 22px rgba(243, 185, 60, 0.18);
+}
+html body .btn-primary:hover, html body .btn-add:hover, html body .btn-accepter:hover,
+html body .btn.btn-primary:hover {
+  background: linear-gradient(180deg, #ffe0a0 0%, #ffc955 55%, var(--brass) 100%);
+  color: #1b1002;
+}
+html body .btn-primary:active, html body .btn-add:active, html body .btn-accepter:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #8a5a05;
+}
+html body .btn-outline, html body .btn.btn-outline, html body .btn-gris {
+  background: transparent;
+  color: var(--ivory);
+  border: 1.5px solid var(--line);
+}
+html body .btn-outline:hover, html body .btn.btn-outline:hover, html body .btn-gris:hover {
+  background: var(--brass-soft);
+  border-color: var(--brass);
+  color: var(--ivory);
+}
+html body .btn-success, html body .btn.btn-success {
+  background: var(--win);
+  color: #052416;
+  border: 1px solid #8cf0c4;
+}
+html body .btn-danger, html body .btn.btn-danger, html body .btn-refuser {
+  background: var(--loss);
+  color: #2a0510;
+  border: 1px solid #ff9db0;
+}
+html body .btn-warning {
+  background: var(--brass-soft);
+  color: var(--brass);
+  border: 1.5px solid var(--brass);
+}
+button:disabled, .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Champs ---------- */
+html body input[type="text"], html body input[type="number"], html body input[type="password"],
+html body input[type="email"], html body input[type="search"], html body select, html body textarea {
+  background: var(--plum-900);
+  color: var(--ivory);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+html body input::placeholder, html body textarea::placeholder { color: #8a79ad; }
+html body input:focus, html body select:focus, html body textarea:focus {
+  border-color: var(--brass) !important;
+  box-shadow: 0 0 0 3px rgba(243, 185, 60, 0.22) !important;
+  background: var(--plum-900) !important;
+  outline: none;
+}
+
+/* ---------- Cartes, panneaux, fenêtres ---------- */
+html body .sidebar, html body .card, html body .panel {
+  background: linear-gradient(180deg, var(--plum-800), #1f1238);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(8, 3, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+html body .modal-content, html body .dialog-content, html body .dialog, html body [class*="dialog-box"] {
+  background: var(--plum-800);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(5, 1, 12, 0.7);
+}
+.divider { border-color: var(--line); background: var(--line); }
+
+/* Bouton retour */
+html body .back-button-standalone, html body .back-button {
+  background: var(--plum-800);
+  border: 1.5px solid var(--line);
+  color: var(--ivory);
+}
+html body .back-button-standalone:hover, html body .back-button:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #1b1002;
+  transform: none;
+}
+
+/* Notice légale */
+.legal-notice-slide {
+  background: var(--plum-800) !important;
+  color: var(--ivory) !important;
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+}
+
+/* ---------- ACCUEIL ---------- */
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 1180px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.home-top {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ivory);
+}
+.home-top img { width: 34px; height: 34px; }
+
+.home-hero {
+  padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+.home-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 9vw, 6.4rem);
+  line-height: .95;
+  letter-spacing: -0.035em;
+  margin: 0;
+  max-width: 11ch;
+}
+.home-title span { display: block; color: var(--brass); }
+.home-lead {
+  margin: 1.4rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--lilac);
+}
+
+.home-doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1rem;
+}
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ivory);
+  border-radius: 22px;
+  /* cadre laiton, façon fenêtre de rouleau */
+  padding: 10px;
+  background: linear-gradient(145deg, #ffd983 0%, var(--brass) 28%, var(--brass-deep) 62%, #f0c15b 100%);
+  box-shadow: 0 24px 50px rgba(5, 1, 12, 0.6);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.door:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(5, 1, 12, 0.7), 0 0 0 4px rgba(243, 185, 60, .25); }
+.door:active { transform: translateY(0); }
+.door-window {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--plum-900);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 0 18px 30px rgba(0, 0, 0, .35), inset 0 -18px 30px rgba(0, 0, 0, .35);
+}
+.door-window img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: reelStop .9s cubic-bezier(.2, .9, .25, 1.08) both;
+}
+.door:nth-child(2) .door-window img { animation-delay: .18s; }
+.door-body {
+  padding: 1.1rem .9rem .8rem;
+  color: #1b1002;
+}
+.door-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 .25rem;
+  color: #1b1002;
+}
+.door-text { margin: 0; color: #3b2606; font-weight: 500; max-width: 38ch; }
+.door-go {
+  display: inline-block;
+  margin-top: .9rem;
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  background: #1b1002;
+  color: var(--brass);
+  font-weight: 700;
+  font-size: .95rem;
+}
+.door:hover .door-go { background: var(--plum-900); }
+
+.home-foot {
+  margin-top: auto;
+  padding-top: 2.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.home-foot a {
+  color: var(--lilac);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-foot a:hover { color: var(--brass); }
+
+/* Le mouvement unique de la page : les deux rouleaux se posent */
+@keyframes reelStop {
+  0%   { transform: translateY(-14%) scale(1.08); filter: blur(5px); }
+  70%  { transform: translateY(2%) scale(1.02); filter: blur(0); }
+  100% { transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@media (max-width: 760px) {
+  .home-doors { grid-template-columns: 1fr; }
+  .home-title { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Le fond du site est forcé par d'anciennes règles : on le reprend ici */
+html, html.dark, html.dark body, body {
+  background:
+    radial-gradient(1100px 520px at 50% -140px, rgba(226, 60, 168, 0.22), transparent 70%),
+    var(--ink) !important;
+  background-attachment: fixed !important;
+}
+.home-title, .home-hero { text-align: left; }
+
+/* Petits boutons flottants (infos, admin) aux couleurs du site */
+.legal-notice-icon img { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05); }

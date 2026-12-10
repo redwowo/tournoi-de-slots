@@ -24,10 +24,10 @@
 
 @keyframes greenGlowPulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(0, 231, 1, 0.25);
+    box-shadow: 0 0 15px rgba(61, 220, 151, 0.25);
   }
   50% {
-    box-shadow: 0 0 25px rgba(0, 231, 1, 0.45);
+    box-shadow: 0 0 25px rgba(61, 220, 151, 0.45);
   }
 }
 
@@ -47,8 +47,8 @@
 /* Crypto Casino input focus */
 .bonus-hunt-body input:focus {
   border-color: var(--bonus-success) !important;
-  box-shadow: 0 0 0 2px rgba(0, 231, 1, 0.2) !important;
-  background: rgba(15, 33, 46, 0.95) !important;
+  box-shadow: 0 0 0 2px rgba(61, 220, 151, 0.2) !important;
+  background: rgba(26, 15, 46, 0.95) !important;
 }
 
 /* Enhanced game cards */

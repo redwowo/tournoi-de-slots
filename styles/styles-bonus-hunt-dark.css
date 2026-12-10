@@ -1,23 +1,23 @@
 /* styles.css — découpé : partie 7/9 (bonus hunt, thème sombre) — ordre de chargement à respecter, voir README_DECOUPAGE.md */
 /* Bonus Hunt Dark Theme Redesign - Enhanced Gaming Experience */
 .bonus-hunt-body {
-  --bonus-bg: #0f212e;
-  --bonus-panel: #1a2c38;
-  --bonus-sidebar: #132431;
-  --bonus-card: #213743;
-  --bonus-border: #2f4553;
+  --bonus-bg: #1a0f2e;
+  --bonus-panel: #241540;
+  --bonus-sidebar: #160c28;
+  --bonus-card: #321d57;
+  --bonus-border: #4a3377;
   --bonus-highlight: #ffc700;
-  --bonus-cyan: #1475e1;
-  --bonus-purple: #5c53f4;
+  --bonus-cyan: #f3b93c;
+  --bonus-purple: #e23ca8;
   --bonus-danger: #e9113c;
-  --bonus-success: #00e701;
+  --bonus-success: #3ddc97;
   --bonus-muted: #b1bad3;
   --bonus-text: #ffffff;
-  --bonus-neon-glow: 0 4px 15px rgba(0, 231, 1, 0.2);
+  --bonus-neon-glow: 0 4px 15px rgba(61, 220, 151, 0.2);
   --bonus-neon-border: 1px solid var(--bonus-border);
   padding: 0;
   min-height: 100vh;
-  background: #0f212e;
+  background: #1a0f2e;
   color: var(--bonus-text);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   position: relative;
@@ -125,7 +125,7 @@
 .history-item:hover {
   border-color: var(--bonus-cyan);
   transform: translateX(4px);
-  box-shadow: 0 10px 25px rgba(34, 211, 238, 0.12);
+  box-shadow: 0 10px 25px rgba(243, 185, 60, 0.12);
 }
 
 .history-item.active {
@@ -210,7 +210,7 @@
 .promo-banner {
   border-radius: 18px;
   padding: 1.25rem;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(34, 211, 238, 0.25));
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(243, 185, 60, 0.25));
   border: 1px solid rgba(255, 255, 255, 0.08);
   text-align: left;
 }
@@ -283,7 +283,7 @@
 .theme-toggle:hover,
 .icon-button:hover {
   border-color: var(--bonus-cyan);
-  box-shadow: 0 10px 25px rgba(34, 211, 238, 0.2);
+  box-shadow: 0 10px 25px rgba(243, 185, 60, 0.2);
 }
 
 .session-hero {
@@ -312,7 +312,7 @@
 
 .session-chip.neon {
   border-color: var(--bonus-cyan);
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 20px rgba(243, 185, 60, 0.25);
 }
 
 .neon-stepper {
@@ -430,10 +430,10 @@
 
 @keyframes neonPulse {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+    box-shadow: 0 0 20px rgba(243, 185, 60, 0.15);
   }
   50% {
-    box-shadow: 0 0 45px rgba(34, 211, 238, 0.35);
+    box-shadow: 0 0 45px rgba(243, 185, 60, 0.35);
   }
 }
 
@@ -461,7 +461,7 @@
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: rgba(34, 211, 238, 0.12);
+  background: rgba(243, 185, 60, 0.12);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -484,7 +484,7 @@
 
 .bonus-hunt-body input:focus {
   border-color: var(--bonus-cyan);
-  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 0 2px rgba(243, 185, 60, 0.2);
 }
 
 .form-row {
