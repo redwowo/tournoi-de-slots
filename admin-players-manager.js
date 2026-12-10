@@ -2,6 +2,20 @@
 // Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
 if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
 if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
+// CORRECTION VÉRIFICATION 2026-12-10 : hors ligne, les promesses Firestore restent
+// en attente indéfiniment. loadFromFirestore() bloquait alors loadPromise :
+// l'admin affichait « Aucune catégorie » et chaque sauvegarde (await init())
+// ne se terminait jamais. On borne chaque opération Firestore à 8 s.
+const ADMIN_FIRESTORE_TIMEOUT_MS = 8000;
+function withAdminFirestoreTimeout(promise, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Firestore timeout (' + label + ', mode local)')), ADMIN_FIRESTORE_TIMEOUT_MS);
+  });
+  promise.catch(() => {});
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 // Admin Players Manager - Category and Player management
 class AdminPlayersManager {
   constructor() {
@@ -255,11 +269,11 @@ class AdminPlayersManager {
 
       // If we have a firestoreId, update existing document
       if (categoryData.firestoreId) {
-        await window.db.collection('categories').doc(categoryData.firestoreId).update(docData);
+        await withAdminFirestoreTimeout(window.db.collection('categories').doc(categoryData.firestoreId).update(docData), 'saveCategory');
         debugLog('✅ Category updated in Firestore:', categoryName);
       } else {
         // Create new document
-        const docRef = await window.db.collection('categories').add(docData);
+        const docRef = await withAdminFirestoreTimeout(window.db.collection('categories').add(docData), 'saveCategory');
         categoryData.firestoreId = docRef.id;
         debugLog('✅ Category saved to Firestore:', categoryName, 'ID:', docRef.id);
       }
@@ -288,11 +302,11 @@ class AdminPlayersManager {
 
       // If we have a firestoreId, update existing document
       if (player.firestoreId) {
-        await window.db.collection('players').doc(player.firestoreId).update(docData);
+        await withAdminFirestoreTimeout(window.db.collection('players').doc(player.firestoreId).update(docData), 'savePlayer');
         debugLog('✅ Player updated in Firestore:', player.name);
       } else {
         // Create new document
-        const docRef = await window.db.collection('players').add(docData);
+        const docRef = await withAdminFirestoreTimeout(window.db.collection('players').add(docData), 'savePlayer');
         player.firestoreId = docRef.id;
         debugLog('✅ Player saved to Firestore:', player.name, 'ID:', docRef.id);
       }
@@ -315,7 +329,7 @@ class AdminPlayersManager {
         return false;
       }
 
-      await window.db.collection('categories').doc(firestoreId).delete();
+      await withAdminFirestoreTimeout(window.db.collection('categories').doc(firestoreId).delete(), 'deleteCategory');
       debugLog('✅ Category deleted from Firestore');
       return true;
     } catch (error) {
@@ -335,7 +349,7 @@ class AdminPlayersManager {
         return false;
       }
 
-      await window.db.collection('players').doc(firestoreId).delete();
+      await withAdminFirestoreTimeout(window.db.collection('players').doc(firestoreId).delete(), 'deletePlayer');
       debugLog('✅ Player deleted from Firestore');
       return true;
     } catch (error) {
@@ -358,7 +372,7 @@ class AdminPlayersManager {
       for (let i = 0; i < refs.length; i += batchSize) {
         const batch = window.db.batch();
         refs.slice(i, i + batchSize).forEach(ref => batch.delete(ref));
-        await batch.commit();
+        await withAdminFirestoreTimeout(batch.commit(), 'deleteDocs');
       }
 
       return true;
@@ -379,17 +393,24 @@ class AdminPlayersManager {
     try {
       debugLog('🔄 AdminPlayersManager: Starting data load...');
       
-      // Try to load from Firebase first
+      // Try to load from Firebase first (borné : sinon repli players.json)
       let firebaseData = null;
       if (window.db) {
         debugLog('✅ window.db is available, loading from Firestore...');
-        firebaseData = await this.loadFromFirestore();
+        try {
+          firebaseData = await withAdminFirestoreTimeout(this.loadFromFirestore(), 'loadFromFirestore');
+        } catch (e) {
+          console.warn('⚠️ Chargement Firestore impossible, repli players.json :', e.message);
+          firebaseData = null;
+        }
       } else {
         console.warn('⚠️ window.db is NOT available yet, skipping Firestore');
       }
 
-      // If we have Firebase data, use it
-      if (firebaseData) {
+      // If we have Firebase data, use it. Un Firestore VIDE ({}) n'est PAS
+      // une source valide : sans ce test, l'admin restait vide (« Aucune
+      // catégorie ») au lieu de retomber sur players.json.
+      if (firebaseData && Object.keys(firebaseData).length > 0) {
         debugLog('✅ Using Firestore data as source of truth');
         this.applyNormalizedData(firebaseData);
         return;
@@ -501,6 +522,10 @@ class AdminPlayersManager {
 
   async deletePlayerFromServer(categoryName, playerName) {
     return this.postPlayersApi('/api/delete-player', { category: categoryName, playerName });
+  }
+
+  async updatePlayerToServer(categoryName, oldName, newName) {
+    return this.postPlayersApi('/api/update-player', { category: categoryName, oldName, newName });
   }
 
   // Broadcast update to tournament-app instances

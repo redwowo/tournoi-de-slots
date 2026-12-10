@@ -32,6 +32,24 @@ function initializeBonusHuntFirebase() {
     }
 }
 
+// CORRECTION VÉRIFICATION 2026-12-10 : hors ligne, les promesses Firestore restent
+// en attente indéfiniment et bloquaient l'interface (ex. « Passer à la collection »
+// ne basculait jamais de vue). On borne chaque opération à 8 s : passé ce délai,
+// on continue en mode local et on laisse le SDK terminer en arrière-plan.
+const FIRESTORE_TIMEOUT_MS = 8000;
+function withFirestoreTimeout(promise, label) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Firestore timeout (' + label + ', mode local)')), FIRESTORE_TIMEOUT_MS);
+    });
+    // Éviter les rejets non gérés si l'opération aboutit (ou échoue) plus tard.
+    promise.catch(() => {});
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+function isFirestoreTimeout(error) {
+    return !!error && typeof error.message === 'string' && error.message.indexOf('Firestore timeout') === 0;
+}
+
 // Generate unique session ID
 function generateSessionId() {
     return 'bh_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
@@ -82,7 +100,14 @@ async function createBonusHuntSession(sessionData = {}) {
 
     try {
         const sessionId = generateSessionId();
-        const shareableCode = await getUniqueShareableCode();
+        // Le contrôle d'unicité ne doit pas bloquer la création hors ligne.
+        let shareableCode;
+        try {
+            shareableCode = await withFirestoreTimeout(getUniqueShareableCode(), 'shareableCode');
+        } catch (e) {
+            console.warn('Code de partage : contrôle Firestore impossible, code local utilisé.', e.message);
+            shareableCode = generateShareableCode() + Date.now().toString().slice(-2);
+        }
         const userId = getUserId();
         const timestamp = new Date();
 
@@ -123,7 +148,12 @@ async function createBonusHuntSession(sessionData = {}) {
             }
         };
 
-        await db.collection('bonus-hunts').doc(sessionId).set(session);
+        // Écriture bornée : hors ligne, on retourne quand même la session (mode local).
+        try {
+            await withFirestoreTimeout(db.collection('bonus-hunts').doc(sessionId).set(session), 'createSession');
+        } catch (e) {
+            console.warn('Session Bonus Hunt créée en local, synchro Firestore en attente :', e.message);
+        }
         debugLog('Bonus Hunt session created:', sessionId, 'with shareable code:', shareableCode);
         return session;
     } catch (error) {
@@ -193,7 +223,16 @@ async function updateBonusHuntSession(sessionId, updates) {
             updateData.data = updates.data;
         }
 
-        await db.collection('bonus-hunts').doc(sessionId).update(updateData);
+        // Écriture bornée : un timeout ne bloque pas l'interface (mode local).
+        try {
+            await withFirestoreTimeout(db.collection('bonus-hunts').doc(sessionId).update(updateData), 'updateSession');
+        } catch (error) {
+            if (isFirestoreTimeout(error)) {
+                console.warn('Synchro Bonus Hunt impossible pour le moment (mode local) :', error.message);
+                return false;
+            }
+            throw error;
+        }
         debugLog('Bonus Hunt session updated:', sessionId);
         return true;
     } catch (error) {
@@ -244,7 +283,16 @@ async function updateBonusHuntData(sessionId, dataUpdates) {
             updatePayload[firestorePath] = value;
         }
 
-        await db.collection('bonus-hunts').doc(sessionId).update(updatePayload);
+        // Écriture bornée : un timeout ne bloque pas l'interface (mode local).
+        try {
+            await withFirestoreTimeout(db.collection('bonus-hunts').doc(sessionId).update(updatePayload), 'updateData');
+        } catch (error) {
+            if (isFirestoreTimeout(error)) {
+                console.warn('Synchro Bonus Hunt impossible pour le moment (mode local) :', error.message);
+                return false;
+            }
+            throw error;
+        }
         debugLog('Bonus Hunt session data updated:', sessionId);
         return true;
     } catch (error) {

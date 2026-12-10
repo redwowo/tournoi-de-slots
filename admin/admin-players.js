@@ -239,6 +239,22 @@ async function saveNewPlayer() {
       return;
     }
 
+    // CORRECTION VÉRIFICATION 2026-12-10 : addPlayer() n'écrivait que dans
+    // Firestore + localStorage, jamais dans players.json (contrairement aux
+    // catégories, qui appellent addCategoryToServer). Un joueur ajouté
+    // disparaissait donc du fichier de référence dès que Firestore était
+    // injoignable ou que les règles refusaient l'écriture. Synchronisation
+    // serveur en « best effort » : un échec (ex. Netlify, fichier en lecture
+    // seule) n'empêche pas l'ajout local/Firestore, il est juste journalisé.
+    try {
+      const srv = await adminPlayersManager.addPlayerToServer(currentAddPlayerCategory, name);
+      if (!srv?.success) {
+        console.warn('⚠️ Joueur ajouté en local/Firestore, sauvegarde serveur impossible :', srv?.error || 'inconnue');
+      }
+    } catch (e) {
+      console.warn('⚠️ Joueur ajouté en local/Firestore, sauvegarde serveur impossible :', e.message);
+    }
+
     closeAddPlayerModal();
     refreshSlotAdminViews();
     showAdminToast('Succès', `Joueur "${name}" ajouté`, 'success');
@@ -294,12 +310,24 @@ async function saveEditedPlayer() {
   }
 
   try {
+    const oldName = currentEditingPlayer.name;
     // Utiliser directement Firestore via editPlayer()
     const result = await adminPlayersManager.editPlayer(currentEditPlayerCategory, currentEditingPlayer.id, name);
 
     if (!result.success) {
       if (errorEl) errorEl.textContent = result.error || 'Erreur lors de la modification.';
       return;
+    }
+
+    // CORRECTION VÉRIFICATION 2026-12-10 : même synchronisation serveur
+    // « best effort » que pour l'ajout (voir saveNewPlayer).
+    try {
+      const srv = await adminPlayersManager.updatePlayerToServer(currentEditPlayerCategory, oldName, name);
+      if (!srv?.success) {
+        console.warn('⚠️ Joueur modifié en local/Firestore, sauvegarde serveur impossible :', srv?.error || 'inconnue');
+      }
+    } catch (e) {
+      console.warn('⚠️ Joueur modifié en local/Firestore, sauvegarde serveur impossible :', e.message);
     }
 
     closeEditPlayerModal();
@@ -320,6 +348,16 @@ async function confirmDeletePlayer(categoryName, playerFirestoreId, playerName) 
     const result = await adminPlayersManager.deletePlayer(categoryName, playerFirestoreId);
 
     if (result.success) {
+      // CORRECTION VÉRIFICATION 2026-12-10 : synchronisation serveur
+      // « best effort » (voir saveNewPlayer).
+      try {
+        const srv = await adminPlayersManager.deletePlayerFromServer(categoryName, playerName);
+        if (!srv?.success) {
+          console.warn('⚠️ Joueur supprimé en local/Firestore, suppression serveur impossible :', srv?.error || 'inconnue');
+        }
+      } catch (e) {
+        console.warn('⚠️ Joueur supprimé en local/Firestore, suppression serveur impossible :', e.message);
+      }
       refreshSlotAdminViews();
       showAdminToast('Succès', 'Joueur supprimé', 'success');
     } else {

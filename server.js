@@ -536,7 +536,7 @@ apiRouter.get('/players', (req, res) => {
  * {
  *   "category": "Hacksaw Gaming",
  *   "color": "#101820",
- *   "imagePath": "/newhacksawlogo.png"
+ *   "imagePath": "/hacksawlogo.png"
  * }
  * 
  * Success response (200):
@@ -675,6 +675,36 @@ app.get('/tournois', (req, res) => {
 // Redirige /spectate-tournoi vers spectate-tournoi.html (AVANT express.static)
 app.get('/spectate-tournoi', (req, res) => {
   res.sendFile(path.join(__dirname, 'spectate-tournoi.html'));
+});
+
+// Routes nues (miroir des redirects Netlify — sinon 404 en local, ex. lien "/" -> "/tournoi")
+app.get('/tournoi', (req, res) => {
+  res.sendFile(path.join(__dirname, 'tournoi.html'));
+});
+
+app.get('/bonus-hunt', (req, res) => {
+  res.sendFile(path.join(__dirname, 'bonus-hunt.html'));
+});
+
+app.get('/bonus-hunt-history', (req, res) => {
+  res.sendFile(path.join(__dirname, 'bonus-hunt-history.html'));
+});
+
+app.get('/bonus-hunt-spectator', (req, res) => {
+  res.sendFile(path.join(__dirname, 'bonus-hunt-spectator.html'));
+});
+
+app.get('/bonus-hunt-spectator/:code', (req, res) => {
+  res.sendFile(path.join(__dirname, 'bonus-hunt-spectator.html'));
+});
+
+app.get('/admin-login', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin-login.html'));
+});
+
+// /admin-panel redirige vers /admin-panel.html pour que la garde admin s'applique
+app.get('/admin-panel', (req, res) => {
+  res.redirect('/admin-panel.html');
 });
 
 // Route pour les tournois spécifiques (ex: /tournoi/s4emrt9h)

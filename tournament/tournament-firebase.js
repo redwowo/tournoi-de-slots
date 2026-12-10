@@ -8,16 +8,33 @@ function generateTournamentId() {
   return Math.random().toString(36).substring(2, 10);
 }
 
-async function createTournament(initialState) {
+async function createTournamentDoc(initialState) {
+  if (!db) { throw new Error('Firestore indisponible (SDK non chargé ou hors ligne)'); }
   const id = generateTournamentId();
-  await db.collection("tournois").doc(id).set({ state: initialState });
-  
+  // Borne à 8 s : hors ligne, la promesse Firestore reste en attente indéfiniment.
+  const setPromise = db.collection("tournois").doc(id).set({ state: initialState });
+  setPromise.catch(() => {});
+  await Promise.race([setPromise, new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout (createTournament, mode local)')), 8000))]);
+  return id;
+}
+
+async function createTournament(initialState) {
+  const id = await createTournamentDoc(initialState);
+
   // S'assurer qu'on n'est PAS en mode spectateur
   isSpectatorMode = false;
   localStorage.removeItem('spectatorMode');
-  
-  // Rediriger vers l'URL du tournoi (mode créateur)
-  window.location.href = `/tournoi/${id}`;
+
+  // CORRECTION 2026-12-10 : ne PLUS recharger la page.
+  // Avant, window.location.href = `/tournoi/${id}` rechargeait tout et le
+  // bracket local venait d'être affiché était perdu au rechargement
+  // (initBracket() l'écrasait). On met juste à jour l'URL : le bracket
+  // reste jouable immédiatement, et un refresh ultérieur recharge ce
+  // tournoi depuis Firestore grâce à l'id dans le chemin.
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState({}, '', `/tournoi/${id}`);
+  }
+  return id;
 }
 
 function getTournamentIdFromUrl() {
@@ -26,7 +43,7 @@ function getTournamentIdFromUrl() {
 }
 
 const tournamentId = getTournamentIdFromUrl();
-if (tournamentId) {
+if (tournamentId && db) {
   db.collection("tournois").doc(tournamentId)
     .onSnapshot((doc) => {
       if (doc.exists) {
@@ -39,8 +56,13 @@ if (tournamentId) {
 
 async function updateTournamentState(newState) {
   const tournamentId = getTournamentIdFromUrl();
-  if (tournamentId) {
-    await db.collection("tournois").doc(tournamentId).update({ state: newState });
+  if (tournamentId && db) {
+    try {
+      await db.collection("tournois").doc(tournamentId).update({ state: newState });
+    } catch (error) {
+      // La synchro Firestore ne doit jamais casser le tournoi local.
+      console.warn('Synchro Firestore impossible (tournoi local conservé) :', error && error.message ? error.message : error);
+    }
   }
 }
 
@@ -87,7 +109,31 @@ async function lancerNouveauTournoi() {
     tournamentCompleted: false,
     createdAt: new Date().toISOString()
   };
-  await createTournament(initialState);
+
+  // CORRECTION VÉRIFICATION 2026-12-10 : afficher le bracket EN LOCAL d'abord.
+  // Avant, l'affichage dépendait entièrement de la redirection Firestore :
+  // sans réseau Firestore, le clic sur « Lancer le tirage » ne montrait rien.
+  document.getElementById("bracket").style.display = "flex";
+  document.getElementById("launchDraw").style.display = "none";
+  document.getElementById("resetButton").style.display = "block";
+  const addC = document.getElementById("addPlayerContainer");
+  if (addC) addC.style.display = "none";
+  const rndBtn = document.getElementById("randomSlotBtn");
+  if (rndBtn) rndBtn.style.display = "none";
+  saveDataToLocalStorage();
+  showToast("Tournoi lancé !", "Le tirage au sort a été effectué. Que la meilleure machine gagne !", "success");
+
+  // Puis tenter la synchro Firestore (partage/spectateur). En cas d'échec,
+  // le tournoi local reste jouable : on ne bloque pas l'utilisateur.
+  // createTournament ne recharge plus la page : il met à jour l'URL avec
+  // replaceState, le bracket affiché ci-dessus reste donc jouable.
+  try {
+    const id = await createTournament(initialState);
+    showToast("Tournoi en ligne", `Tournoi créé en ligne. Lien de partage : /tournoi/${id}`, "success");
+  } catch (error) {
+    console.warn('Création Firestore impossible, tournoi conservé en local :', error && error.message ? error.message : error);
+    showToast("Mode local", "Tournoi lancé en local. La synchronisation en ligne (partage/spectateur) n'a pas pu se faire.", "warning");
+  }
 }
 
 // 4. Écoute en temps réel (au chargement d'un tournoi) - SUPPRIMÉ POUR ÉVITER LES CONFLITS
@@ -290,21 +336,53 @@ function disableActionsIfSpectator() {
   }
 }
 
+// Lecture d'un tournoi Firestore, bornée à 8 s (comme le reste du code).
+// Renvoie l'état du tournoi, null si le doc n'existe pas, et lève une
+// erreur si Firestore est indisponible ou trop lent (repli local).
+async function fetchTournamentStateFromFirestore(tournamentId) {
+  if (!db) { throw new Error('Firestore indisponible (SDK non chargé ou hors ligne)'); }
+  const getPromise = db.collection("tournois").doc(tournamentId).get();
+  getPromise.catch(() => {});
+  const doc = await Promise.race([getPromise, new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout (loadTournament)')), 8000))]);
+  if (!doc.exists) return null;
+  return doc.data().state || null;
+}
+
+// Charge un tournoi Firestore dans l'UI. mode 'spectator' : lecture seule
+// (toast + restrictions) ; mode 'creator' : jouable, sans forcer le
+// spectateur. Renvoie true si un état a été chargé, false sinon.
+async function loadTournamentFromFirestore(tournamentId, mode) {
+  try {
+    const state = await fetchTournamentStateFromFirestore(tournamentId);
+    if (!state) return false;
+    updateTournamentUI(state);
+    if (mode === 'spectator') {
+      disableActionsIfSpectator();
+      showToast("Mode spectateur", "Vous regardez ce tournoi en mode spectateur", "info");
+    }
+    return true;
+  } catch (error) {
+    console.warn('Chargement Firestore impossible, repli local :', error && error.message ? error.message : error);
+    return false;
+  }
+}
+
 // Fonction pour charger un tournoi spécifique depuis Firestore
 async function loadSpecificTournament(tournamentId) {
   try {
-    const doc = await db.collection("tournois").doc(tournamentId).get();
-    if (doc.exists) {
-      const state = doc.data().state;
-      updateTournamentUI(state);
-      disableActionsIfSpectator();
-      showToast("Mode spectateur", "Vous regardez ce tournoi en mode spectateur", "info");
-    } else {
+    const state = await fetchTournamentStateFromFirestore(tournamentId);
+    if (!state) {
       showToast("Erreur", "Tournoi non trouvé", "error");
+      return false;
     }
+    updateTournamentUI(state);
+    disableActionsIfSpectator();
+    showToast("Mode spectateur", "Vous regardez ce tournoi en mode spectateur", "info");
+    return true;
   } catch (error) {
     console.error("Erreur lors du chargement du tournoi:", error);
     showToast("Erreur", "Impossible de charger le tournoi", "error");
+    return false;
   }
 }
 

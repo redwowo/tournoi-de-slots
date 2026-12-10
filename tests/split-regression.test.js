@@ -16,9 +16,27 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
 // Empreintes SHA256 des fichiers originaux (version corrigée, avant découpe).
+// NOTE VÉRIFICATION 2026-12-10 : l'empreinte tournament a été mise à jour
+// (b7711a54…) car la vérification a corrigé 3 bugs bloquants dans les morceaux
+// tournament-firebase.js (bracket affiché en local avant Firestore, updateTournamentState
+// qui ne lève plus, garde db null, création Firestore bornée à 8 s) et
+// tournament-random.js (garde db null sur onSnapshot).
+// Le reste de la concaténation reste identique à l'original.
+// NOTE VÉRIFICATION 2026-12-10 (suite) : l'empreinte admin a été mise à jour
+// (4acb0699…) car la vérification a corrigé dans admin-players.js un écart de
+// persistance : ajouter/modifier/supprimer un joueur n'écrivait que dans
+// Firestore + localStorage, jamais dans players.json (contrairement aux
+// catégories). Les trois flux synchronisent désormais le serveur en
+// « best effort » (addPlayerToServer / updatePlayerToServer /
+// deletePlayerFromServer, ajoutés à admin-players-manager.js, qui n'est pas
+// dans cette concaténation). Le reste de la concaténation reste identique.
+// SHA mis à jour le 2026-12-10 (correctif lancement de tournoi) : initBracket()
+// n'écrase plus le bracket restauré, lancerNouveauTournoi ne recharge plus
+// la page (replaceState), et /tournoi/<id> se charge depuis Firestore avec
+// repli localStorage (tournament-random.js, tournament-firebase.js).
 const EXPECTED = {
-  tournament: 'c3c1ec1425c2303061d2b18cd353226ed2391a20e13f9cc53cf8039b36a648f3',
-  admin: '4a79fae8ce2799e0a7a72268dedbae35cbbb26482393d6cc9859033543782e37',
+  tournament: 'd5aec5dcc7bb26816326a2af017e7ecc2e164e596d6bff57a716e23d1145948d',
+  admin: '4acb06995259f996ea8a8881339b55c1c4dc8f7e2e9a0c2412a3ce805ad464c2',
   // SHA mis à jour le 2026-12-10 : les deux cartes (Tournoi et Bonus Hunt) en plein fond, classe .mode-card--cover.
   css: '50570c0a742e31621d2f054138cba356de738722c0159edf791805ec9672ef3f',
 };

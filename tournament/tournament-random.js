@@ -81,16 +81,20 @@ window.initializeTournamentApp = async () => {
   // 1. Détecter le mode spectateur AVANT tout chargement de données
   initializeSpectatorMode();
   
-  // 2. Vérifier les paramètres URL pour déterminer le mode
-  const tournamentId = getTournamentFromUrl();
+  // 2. Vérifier les paramètres URL pour déterminer le mode.
+  // ?tournament=<id> (liens « spectateur » de tournois.html /
+  // spectate-tournoi.html) force le mode spectateur.
+  // /tournoi/<id> (création / lien partagé) reste en mode CRÉATEUR : on ne
+  // force jamais le créateur en spectateur, même si un ancien passage en
+  // spectateur a laissé le flag dans localStorage.
+  const paramTournamentId = getTournamentFromUrl();
+  const pathTournamentId = (typeof getTournamentIdFromUrl === 'function') ? getTournamentIdFromUrl() : null;
+  const tournamentId = paramTournamentId || pathTournamentId;
 
-  if (tournamentId) {
-    // Mode spectateur forcé par l'URL
+  if (paramTournamentId) {
     isSpectatorMode = true;
     localStorage.setItem('spectatorMode', 'true');
-    await loadSpecificTournament(tournamentId);
   } else {
-    // Mode créateur ou normal: pas de paramètre tournament dans l'URL
     isSpectatorMode = false;
     localStorage.removeItem('spectatorMode');
   }
@@ -98,14 +102,36 @@ window.initializeTournamentApp = async () => {
   // Mettre à jour le bouton retour en fonction du mode spectateur
   updateBackButtonForSpectatorMode();
 
-  // 4. Charger les données locales SEULEMENT si pas en mode spectateur
-  if (!isSpectatorMode) {
+  // 4. Charger le tournoi demandé depuis Firestore (borné à 8 s, repli
+  // localStorage si Firestore est indisponible), ou les données locales
+  // s'il n'y a pas de tournoi dans l'URL.
+  if (tournamentId) {
+    const fromFirestore = await loadTournamentFromFirestore(tournamentId, paramTournamentId ? 'spectator' : 'creator');
+    if (!fromFirestore && !paramTournamentId) {
+      loadDataFromLocalStorage();
+    }
+    if (!fromFirestore && paramTournamentId) {
+      showToast("Erreur", "Impossible de charger le tournoi", "error");
+    }
+  } else {
     loadDataFromLocalStorage();
-    updateWinnersDisplay();
   }
+  updateWinnersDisplay();
 
-  // 5. Initialiser le bracket
-  initBracket();
+  // 5. Initialiser le bracket SEULEMENT s'il n'y a pas de tournoi démarré
+  // restauré (localStorage ou Firestore). CORRECTION 2026-12-10 : avant,
+  // initBracket() écrasait systématiquement les matchs restaurés par
+  // loadDataFromLocalStorage() / updateTournamentUI(), donc le bracket
+  // réapparaissait vide après chaque rechargement de page — aucun bouton
+  // cliquable, aucun champ de score.
+  const restoredStarted = TournamentApp.tournamentStarted
+    && Array.isArray(TournamentApp.matches)
+    && TournamentApp.matches.some((round) => Array.isArray(round) && round.some((m) => m && (m.p1 || m.p2)));
+  if (restoredStarted) {
+    renderBracket();
+  } else {
+    initBracket();
+  }
 
   // 6. S'assurer que la fenêtre de sélection aléatoire est fermée au démarrage
   const randomSlotDialog = document.getElementById("randomSlotDialog")
@@ -177,8 +203,11 @@ window.initializeTournamentApp = async () => {
   }
 
   // 8. Mettre en place l'écoute Firestore en temps réel pour les mises à jour
-  if (tournamentId) {
-    db.collection("tournois").doc(tournamentId)
+  // CORRECTION VÉRIFICATION 2026-12-10 : garde db null (SDK bloqué) sinon TypeError au chargement.
+  // Pour ?tournament=<id> uniquement : /tournoi/<id> est déjà couvert par
+  // le onSnapshot de tête de tournament-firebase.js (sinon double écoute).
+  if (paramTournamentId && typeof db !== 'undefined' && db) {
+    db.collection("tournois").doc(paramTournamentId)
       .onSnapshot((doc) => {
         if (doc.exists) {
           updateTournamentUI(doc.data().state);
