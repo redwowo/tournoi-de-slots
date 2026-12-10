@@ -484,6 +484,15 @@ h1 img {
   border-radius: 8px;
 }
 
+/* Style spécifique pour le trophée dans la carte Tournoi */
+.mode-card-icon img[src="trophee.png"],
+.mode-card-icon img[src="/trophee.png"] {
+  width: auto;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 .mode-card:hover .mode-card-icon {
   transform: scale(1.1);
 }

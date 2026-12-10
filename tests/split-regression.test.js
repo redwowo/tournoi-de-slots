@@ -19,7 +19,8 @@ const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const EXPECTED = {
   tournament: 'c3c1ec1425c2303061d2b18cd353226ed2391a20e13f9cc53cf8039b36a648f3',
   admin: '4a79fae8ce2799e0a7a72268dedbae35cbbb26482393d6cc9859033543782e37',
-  css: '6598a14b34e92b229b83d95bec9a7f7dc0e33132ed0369ac69b810c94ac779a0',
+  // SHA mis à jour le 2026-12-10 après ajout de la règle CSS pour /trophee.png dans styles-tournament.css.
+  css: '04c445e800487141a7f342b935011a9482201398fc967365c56a1b13758d238b',
 };
 const TOURNAMENT_ORDER = ['tournament-state.js', 'tournament-players.js', 'tournament-dialogs.js', 'tournament-bracket.js', 'tournament-draw.js', 'tournament-random.js', 'tournament-firebase.js'];
 const ADMIN_ORDER = ['admin-init.js', 'admin-tournaments.js', 'admin-categories.js', 'admin-players.js', 'admin-purge-history.js', 'admin-bonushunts.js'];
