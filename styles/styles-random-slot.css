@@ -1,0 +1,594 @@
+/* styles.css — découpé : partie 3/9 (sélection aléatoire, providers, animations) — ordre de chargement à respecter, voir README_DECOUPAGE.md */
+/* NOUVELLE VERSION: Styles améliorés pour le modal de sélection aléatoire */
+.random-slot-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  z-index: 9999;
+  width: 95%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.random-slot-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.random-slot-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--heading-color);
+}
+
+.random-slot-title-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-color);
+}
+
+.random-slot-close {
+  background: none;
+  border: none;
+  color: var(--muted-text);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.random-slot-close:hover {
+  background-color: var(--item-bg);
+}
+
+.random-slot-content {
+  padding: 1rem;
+  overflow: hidden;
+  flex: 1;
+}
+
+.random-slot-description {
+  margin-bottom: 1rem;
+  color: var(--muted-text);
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.slot-type-selection {
+  margin: 0.75rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot-type-option {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all var(--animation-duration) ease;
+  background: var(--card-bg);
+}
+
+.slot-type-option:hover {
+  background-color: var(--item-bg);
+  border-color: var(--primary-color);
+}
+
+.slot-type-option.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Styles pour les checkboxes de sélection multiple */
+.slot-type-checkbox {
+  position: relative;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border: 2px solid var(--radio-border);
+  border-radius: 0.25rem;
+  margin-right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--animation-duration) ease;
+  flex-shrink: 0;
+}
+
+.slot-type-checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.slot-type-checkbox .checkmark {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0);
+  transition: all var(--animation-duration) ease;
+}
+
+.slot-type-option.selected .slot-type-checkbox {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.slot-type-option.selected .slot-type-checkbox .checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slot-type-option:hover .slot-type-checkbox {
+  border-color: var(--primary-color);
+}
+
+.slot-type-label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-type-name {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.slot-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.slot-type-badge.hacksaw {
+  background-color: var(--hacksaw-category-bg);
+  color: white;
+}
+
+.slot-type-badge.nolimit {
+  background-color: var(--nolimit-category-bg);
+  color: white;
+}
+
+.slot-type-badge.pragmatic {
+  background-color: var(--pragmatic-category-bg);
+  color: white;
+}
+
+.slot-type-badge.bgaming {
+  background-color: var(--bgaming-category-bg);
+  color: white;
+}
+
+/* Category branding elements for dialog options */
+.category-option-branding {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.category-option-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.category-option-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.category-option-name {
+  flex: 1;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Affichage des providers sélectionnés */
+.selected-providers-section {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background-color: var(--item-bg);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.selected-providers-title {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.selected-providers-list {
+  line-height: 1.4;
+}
+
+.provider-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  margin: 0.125rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+}
+
+.provider-tag.hacksaw {
+  background-color: var(--hacksaw-category-bg);
+}
+
+.provider-tag.nolimit {
+  background-color: var(--nolimit-category-bg);
+}
+
+.provider-tag.pragmatic {
+  background-color: var(--pragmatic-category-bg);
+}
+
+.provider-tag.bgaming {
+  background-color: var(--bgaming-category-bg);
+}
+
+.provider-tag.all {
+  background-color: var(--primary-color);
+}
+
+/* Sélecteur de nombre de machines */
+.number-selection {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background-color: var(--item-bg);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+
+.number-selection-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.number-selection-input {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.number-selection input {
+  width: 80px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.number-selection-info {
+  color: var(--muted-text);
+  font-size: 0.85rem;
+}
+
+/* Animation de sélection */
+.slot-selecting {
+  position: relative;
+  height: 2rem;
+  overflow: hidden;
+  margin: 1rem 0;
+  background-color: var(--item-bg);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+  display: none;
+}
+
+.slot-item {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.25rem;
+  animation: slotMachine 0.2s ease-in-out;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Résultat de la sélection */
+.random-slot-result {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: var(--slot-result-bg);
+  border: 1px solid var(--slot-result-border);
+  border-radius: 0.5rem;
+  text-align: center;
+  display: none;
+  animation: fadeInScale var(--animation-duration) ease;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slotMachine {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+.random-slot-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 0.5rem;
+  color: var(--primary-color);
+}
+
+.random-slot-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--heading-color);
+  margin-bottom: 0.25rem;
+}
+
+.random-slot-category {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.random-slot-category.hacksaw {
+  background-color: var(--hacksaw-category-bg);
+  color: white;
+}
+
+.random-slot-category.nolimit {
+  background-color: var(--nolimit-category-bg);
+  color: white;
+}
+
+.random-slot-category.pragmatic {
+  background-color: var(--pragmatic-category-bg);
+  color: white;
+}
+
+.random-slot-category.bgaming {
+  background-color: var(--bgaming-category-bg);
+  color: white;
+}
+
+/* New branded random slot category display */
+.random-slot-category-branded {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  color: white;
+}
+
+.random-slot-category-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.random-slot-category-initials {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Footer avec boutons */
+.random-slot-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color var(--animation-duration) ease;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary_hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-primary .spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-add-slot {
+  background-color: var(--success-color);
+  display: none;
+}
+
+.btn-add-slot:hover {
+  background-color: #0d9488;
+}
+
+.btn-secondary {
+  background-color: var(--muted-text);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color var(--animation-duration) ease;
+  font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+  background-color: #555;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color var(--animation-duration) ease;
+  font-size: 0.9rem;
+}
+
+.btn-success:hover {
+  background-color: #0d9488;
+}
+
+.btn-success:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Responsive pour le modal */
+@media (max-width: 768px) {
+  .random-slot-dialog {
+    width: 98%;
+    max-height: 95vh;
+  }
+
+  .random-slot-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .random-slot-content {
+    padding: 1rem;
+  }
+
+  .random-slot-footer {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .slot-type-selection {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .number-selection-input {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

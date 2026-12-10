@@ -1,0 +1,372 @@
+/* styles.css — découpé : partie 4/9 (champs numériques, suggestion, mentions, responsive) — ordre de chargement à respecter, voir README_DECOUPAGE.md */
+/* Ajouter ce bloc CSS dans la section des styles pour supprimer les flèches des champs numériques */
+/* Masquer les flèches pour Chrome, Safari, Edge et Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Masquer les flèches pour Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Ajouter ce style CSS dans la section des styles */
+.suggestions-container {
+  position: absolute;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  z-index: 100;
+  margin-top: 2px;
+  display: none;
+}
+
+.suggestion-item {
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.suggestion-item:hover {
+  background-color: var(--item-bg);
+}
+
+.suggestion-name {
+  font-weight: 500;
+}
+
+.suggestion-category {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  color: white;
+  margin-left: 0.5rem;
+}
+
+.suggestion-category.hacksaw {
+  background-color: var(--hacksaw-category-bg);
+}
+
+.suggestion-category.nolimit {
+  background-color: var(--nolimit-category-bg);
+}
+
+.suggestion-category.pragmatic {
+  background-color: var(--pragmatic-category-bg);
+}
+
+.suggestion-category.bgaming {
+  background-color: var(--bgaming-category-bg);
+}
+
+/* New branded suggestion category pill */
+.suggestion-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  color: white;
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+
+.suggestion-category-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.suggestion-category-initials {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.no-suggestions {
+  padding: 0.75rem;
+  color: var(--muted-text);
+  font-style: italic;
+  text-align: center;
+}
+
+/* Style pour la mention légale */
+.legal-notice {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  background-color: var(--card-bg);
+  color: var(--muted-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 5px var(--shadow-color);
+  z-index: 50;
+  border: 1px solid var(--border-color);
+  max-width: 200px;
+  text-align: center;
+  line-height: 1.4;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Ajouter une media query pour les écrans plus petits */
+@media (max-width: 1200px) {
+  .bracket {
+    gap: 1rem; /* Réduit encore l'espace entre les colonnes */
+  }
+
+  .round {
+    min-width: 150px; /* Réduit encore la largeur minimale */
+  }
+
+  .match {
+    min-width: 130px; /* Réduit encore la largeur minimale */
+    padding: 0.5rem; /* Réduit encore le padding */
+  }
+
+  .match-wrapper {
+    margin-bottom: 1.5rem; /* Réduit encore l'espace vertical */
+  }
+}
+
+/* Ajouter une media query pour les écrans très petits */
+@media (max-width: 768px) {
+  .main-container {
+    padding: 0; /* Supprime le padding pour utiliser tout l'espace disponible */
+  }
+
+  .bracket {
+    padding: 0.5rem; /* Réduit le padding */
+  }
+
+  .match-wrapper {
+    margin-bottom: 1rem; /* Réduit encore plus l'espace vertical */
+  }
+
+  .round h3 {
+    margin-bottom: 0.75rem; /* Réduit encore la marge sous les titres */
+    font-size: 0.9rem; /* Réduit encore la taille du titre */
+  }
+}
+
+/* Ajouter une media query pour les écrans de faible hauteur */
+@media (max-height: 800px) {
+  .match-wrapper {
+    margin-bottom: 1rem; /* Réduit l'espace vertical pour les écrans de faible hauteur */
+  }
+
+  button.player-btn {
+    padding: 0.25rem; /* Réduit encore le padding des boutons */
+    font-size: 0.8rem; /* Réduit encore la taille de la police */
+  }
+
+  .round h3 {
+    margin-bottom: 0.5rem; /* Réduit encore la marge sous les titres */
+  }
+}
+
+.btn-refuser {
+  border: 2px solid #e53935;
+  background: var(--card-bg);
+  color: #e53935;
+  font-size: 1.1rem;
+  font-family: inherit;
+  padding: 0.5em 1.2em;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-refuser:hover {
+  background: #e53935;
+  color: var(--card-bg);
+  border-color: #e53935;
+}
+
+.btn-accepter {
+  border: 2px solid var(--success-color);
+  background: var(--card-bg);
+  color: var(--success-color);
+  font-size: 1.1rem;
+  font-family: inherit;
+  padding: 0.5em 1.2em;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-accepter:hover {
+  background: var(--success-color);
+  color: var(--card-bg);
+  border-color: var(--success-color);
+}
+
+.btn-gris {
+  border: 2px solid var(--muted-text);
+  background: var(--card-bg);
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  font-family: inherit;
+  padding: 0.5em 1.2em;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-gris:hover {
+  background: var(--muted-text);
+  color: var(--card-bg);
+  border-color: var(--muted-text);
+}
+
+.btn-primary, .btn-add, #launchDraw, #selectRandomBtn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after, .btn-add::after, #launchDraw::after, #selectRandomBtn::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.0) 100%);
+  transform: skewX(-25deg) translateX(-120%);
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(.4,1.6,.6,1);
+}
+
+.btn-primary:hover::after, .btn-add:hover::after, #launchDraw:hover::after, #selectRandomBtn:hover::after {
+  transform: skewX(-25deg) translateX(300%);
+}
+
+.sidebar ul::-webkit-scrollbar {
+  width: 10px;
+  background: var(--scrollbar-bg);
+  border-radius: 8px;
+}
+
+.sidebar ul::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 8px;
+  min-height: 40px;
+  border: 2px solid var(--scrollbar-bg);
+  transition: background 0.2s;
+}
+
+.sidebar ul::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.sidebar ul::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 8px;
+}
+
+/* Pour Firefox */
+.sidebar ul {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+}
+
+.provider-logo {
+  height: 48px;
+  max-width: 120px;
+  width: auto;
+  object-fit: contain;
+  margin: auto;
+  display: block;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.legal-notice-slide {
+  position: fixed;
+  bottom: 70px;
+  left: 20px;
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--card-bg);
+  color: var(--muted-text);
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px var(--shadow-color);
+  z-index: 100;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.legal-notice-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.legal-notice-icon img {
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.10));
+  transition: filter 0.2s, transform 0.2s;
+}
+.legal-notice-icon:hover img {
+  filter: drop-shadow(0 4px 12px rgba(59,130,246,0.18));
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.sidebar > button {
+  margin-top: 0.75rem;
+}
+.sidebar > button:first-of-type {
+  margin-top: 0;
+}
+
+.finale-winner {
+  background: linear-gradient(90deg, #ffe066 0%, #ffd700 100%) !important;
+  color: #7c5700 !important;
+  border: 2px solid #ffd700 !important;
+  font-weight: bold;
+  box-shadow: 0 0 12px 2px #ffd70055;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.winner-crown {
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  margin-left: 0.3em;
+  margin-bottom: 0;
+  position: relative;
+  top: -2px;
+}
+

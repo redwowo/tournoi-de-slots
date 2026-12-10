@@ -1,16 +1,12 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Bonus Hunt Firebase Module
 // Firebase integration for Bonus Hunt sessions with CRUD operations and real-time sync
 
-// Firebase configuration (same as tournament app)
-const firebaseConfig = {
-    apiKey: "AIzaSyB6aCO2sSWT-Symbty0K83sPzVXwRQAvAk",
-    authDomain: "tournoi-de-slots.firebaseapp.com",
-    projectId: "tournoi-de-slots",
-    storageBucket: "tournoi-de-slots.appspot.com",
-    messagingSenderId: "834358073654",
-    appId: "1:834358073654:web:6d935be1322c9450e37b97",
-    measurementId: "G-MZKD5K781T"
-};
+// Config Firebase centralisée : config/firebase-config.js (window.FIREBASE_CONFIG).
+const firebaseConfig = (typeof window !== 'undefined' && window.FIREBASE_CONFIG) ? window.FIREBASE_CONFIG : null;
 
 let db = null;
 let currentSessionListener = null;
@@ -22,12 +18,13 @@ function initializeBonusHuntFirebase() {
         return false;
     }
 
+    if (!firebaseConfig) { console.error('Config Firebase manquante : chargez /config/firebase-config.js'); return false; }
     try {
         if (!firebase.apps || firebase.apps.length === 0) {
             firebase.initializeApp(firebaseConfig);
         }
         db = firebase.firestore();
-        console.log('Bonus Hunt Firebase initialized successfully');
+        debugLog('Bonus Hunt Firebase initialized successfully');
         return true;
     } catch (error) {
         console.error('Error initializing Bonus Hunt Firebase:', error);
@@ -127,7 +124,7 @@ async function createBonusHuntSession(sessionData = {}) {
         };
 
         await db.collection('bonus-hunts').doc(sessionId).set(session);
-        console.log('Bonus Hunt session created:', sessionId, 'with shareable code:', shareableCode);
+        debugLog('Bonus Hunt session created:', sessionId, 'with shareable code:', shareableCode);
         return session;
     } catch (error) {
         console.error('Error creating Bonus Hunt session:', error);
@@ -197,7 +194,7 @@ async function updateBonusHuntSession(sessionId, updates) {
         }
 
         await db.collection('bonus-hunts').doc(sessionId).update(updateData);
-        console.log('Bonus Hunt session updated:', sessionId);
+        debugLog('Bonus Hunt session updated:', sessionId);
         return true;
     } catch (error) {
         console.error('Error updating Bonus Hunt session:', error);
@@ -248,7 +245,7 @@ async function updateBonusHuntData(sessionId, dataUpdates) {
         }
 
         await db.collection('bonus-hunts').doc(sessionId).update(updatePayload);
-        console.log('Bonus Hunt session data updated:', sessionId);
+        debugLog('Bonus Hunt session data updated:', sessionId);
         return true;
     } catch (error) {
         console.error('Error updating Bonus Hunt session data:', error);
@@ -264,7 +261,7 @@ async function deleteBonusHuntSession(sessionId) {
 
     try {
         await db.collection('bonus-hunts').doc(sessionId).delete();
-        console.log('Bonus Hunt session deleted:', sessionId);
+        debugLog('Bonus Hunt session deleted:', sessionId);
         return true;
     } catch (error) {
         console.error('Error deleting Bonus Hunt session:', error);
@@ -381,7 +378,7 @@ async function updateBonusHuntPhase(sessionId, newPhase) {
         await updateBonusHuntSession(sessionId, {
             status: newPhase
         });
-        console.log(`Bonus Hunt session ${sessionId} phase updated to: ${newPhase}`);
+        debugLog(`Bonus Hunt session ${sessionId} phase updated to: ${newPhase}`);
         return true;
     } catch (error) {
         console.error('Error updating Bonus Hunt phase:', error);
@@ -422,7 +419,7 @@ async function addBonusToSession(sessionId, bonusData) {
             'updatedAt': new Date()
         });
 
-        console.log('Bonus added to session:', sessionId);
+        debugLog('Bonus added to session:', sessionId);
         return bonus;
     } catch (error) {
         console.error('Error adding bonus to session:', error);
@@ -463,7 +460,7 @@ async function addBonusResult(sessionId, resultData) {
             'updatedAt': new Date()
         });
 
-        console.log('Result added to session:', sessionId);
+        debugLog('Result added to session:', sessionId);
         return result;
     } catch (error) {
         console.error('Error adding result to session:', error);
@@ -502,7 +499,7 @@ function listenToBonusHuntSession(sessionId, callback) {
             );
 
         currentSessionListener = unsubscribe;
-        console.log('Real-time listener attached for session:', sessionId);
+        debugLog('Real-time listener attached for session:', sessionId);
         return unsubscribe;
     } catch (error) {
         console.error('Error setting up real-time listener:', error);
@@ -515,7 +512,7 @@ function stopListeningToBonusHuntSession() {
     if (currentSessionListener) {
         currentSessionListener();
         currentSessionListener = null;
-        console.log('Real-time listener stopped');
+        debugLog('Real-time listener stopped');
     }
 }
 

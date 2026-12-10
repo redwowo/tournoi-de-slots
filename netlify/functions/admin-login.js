@@ -27,8 +27,10 @@ exports.handler = async (event) => {
   }
 
   const code = String(body?.code || '').trim();
+  let expected;
+  try { expected = getAdminPanelCode(); } catch (e) { return { statusCode: 500, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ success: false, error: 'Configuration admin manquante sur le serveur' }) }; }
 
-  if (!code || code !== getAdminPanelCode()) {
+  if (!code || code !== expected) {
     return {
       statusCode: 401,
       headers: {

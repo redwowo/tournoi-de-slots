@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Lecture publique : tournois et bonus hunts sont consultables par les spectateurs.
+    // Écriture : admin uniquement — à adapter avec Firebase Auth (ex. request.auth != null
+    // et un custom claim admin) dès que l'authentification Firebase est branchée.
+    // En l'état, sans Auth Firebase, l'écriture directe depuis le navigateur est REFUSÉE :
+    // les écritures passent par le serveur Express / les Netlify Functions protégées par token admin.
+    match /{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Exemple à activer quand Firebase Auth + claim admin existent :
+    // match /tournaments/{id} {
+    //   allow read: if true;
+    //   allow write: if request.auth != null && request.auth.token.admin == true;
+    // }
+  }
+}

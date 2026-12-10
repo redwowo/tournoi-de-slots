@@ -1,21 +1,8 @@
 const path = require('path');
 const fs = require('fs');
-const { playersJsonStore } = require('./_players-json-api');
-
-// Detect if we're running on Netlify (Lambda environment)
-const isNetlify = !!(process.env.LAMBDA_TASK_ROOT || process.env.AWS_LAMBDA_FUNCTION_NAME);
-
-// On Netlify Functions (AWS Lambda), use /tmp/ for writable storage
-// Local filesystem is read-only in Lambda
-let playersJsonPath;
-
-if (isNetlify) {
-  playersJsonPath = '/tmp/players.json';
-  console.log('[Netlify] Using /tmp/players.json for Lambda environment');
-} else {
-  playersJsonPath = path.resolve(__dirname, '../../players.json');
-  console.log('[Local] Using local path:', playersJsonPath);
-}
+const { playersJsonStore, playersJsonPath, ensurePlayersJsonExists } = require('./_players-json-api');
+const { debugLog } = require('../../shared/logger');
+const { getDefaultCategories } = require('../../config/categories');
 
 function getCommonHeaders(extra = {}) {
   return {
@@ -36,12 +23,12 @@ function jsonResponse(statusCode, body, extraHeaders) {
 }
 
 exports.handler = async (event) => {
-  console.log('[GET /api/players] Starting request handler');
-  console.log('[GET /api/players] HTTP Method:', event.httpMethod);
-  console.log('[GET /api/players] Path:', event.path);
+  debugLog('[GET /api/players] Starting request handler');
+  debugLog('[GET /api/players] HTTP Method:', event.httpMethod);
+  debugLog('[GET /api/players] Path:', event.path);
   
   if (event.httpMethod === 'OPTIONS') {
-    console.log('[GET /api/players] Handling CORS preflight');
+    debugLog('[GET /api/players] Handling CORS preflight');
     return {
       statusCode: 200,
       headers: getCommonHeaders(),
@@ -50,7 +37,7 @@ exports.handler = async (event) => {
   }
 
   if (event.httpMethod !== 'GET') {
-    console.log('[GET /api/players] Method not allowed:', event.httpMethod);
+    debugLog('[GET /api/players] Method not allowed:', event.httpMethod);
     return jsonResponse(405, {
       success: false,
       error: 'Method not allowed. Use GET.'
@@ -58,18 +45,10 @@ exports.handler = async (event) => {
   }
 
   try {
-    console.log('[GET /api/players] Reading players.json...');
+    debugLog('[GET /api/players] Reading players.json...');
     
-    // Ensure file exists
-    if (!fs.existsSync(playersJsonPath)) {
-      console.log('[GET /api/players] File not found, creating default...');
-      const defaultData = {
-        'Hacksaw Gaming': { color: '#101820', imagePath: '/hacksawlogo.png', players: [] },
-        'Nolimit City': { color: '#ffd100', imagePath: '/nolimitcitylogo.png', players: [] },
-        'Pragmatic Play': { color: '#ff6f00', imagePath: '/pragmaticplaylogo.png', players: [] }
-      };
-      fs.writeFileSync(playersJsonPath, JSON.stringify(defaultData, null, 2));
-    }
+    // Lecture seule : ne jamais créer/écrire players.json sur Netlify.
+    ensurePlayersJsonExists();
     
     const categories = playersJsonStore.readPlayersJson(playersJsonPath);
     
@@ -84,7 +63,7 @@ exports.handler = async (event) => {
       response.players[categoryName] = category.players.map(player => player.name);
     });
     
-    console.log('[GET /api/players] ✓ Success');
+    debugLog('[GET /api/players] ✓ Success');
     return jsonResponse(200, response);
   } catch (error) {
     console.error('[GET /api/players] ❌ ERROR:', error.message);

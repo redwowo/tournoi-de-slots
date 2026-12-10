@@ -5,6 +5,8 @@ const multer = require('multer');
 const crypto = require('crypto');
 
 const playersJsonStore = require('./players-json-store');
+const { debugLog } = require('./shared/logger');
+const { getDefaultCategories } = require('./config/categories');
 
 const {
   DEFAULT_ADMIN_SESSION_SECONDS,
@@ -12,8 +14,14 @@ const {
   createAdminToken,
   verifyAdminToken,
   parseCookies,
-  serializeCookie
+  serializeCookie,
+  requireAdmin
 } = require('./admin-token');
+// Échec clair au démarrage si la config admin est absente en production.
+try { getAdminPanelCode(); } catch (e) {
+  if (process.env.NODE_ENV === 'production') { console.error('[ADMIN] ' + e.message); process.exit(1); }
+  console.warn('[ADMIN] ' + e.message + ' (démarrage autorisé hors production, les routes admin retourneront 500 tant que les variables ne sont pas définies)');
+}
 
 const app = express();
 const apiRouter = express.Router();
@@ -21,7 +29,7 @@ const jsonParser = express.json();
 
 // Log every API request and only parse JSON when needed
 apiRouter.use((req, res, next) => {
-  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  debugLog(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
   next();
 });
 
@@ -38,7 +46,7 @@ const uploadsDir = path.join(__dirname, 'category-images');
 // Ensure uploads directory exists at startup
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
-  console.log('Created category-images directory');
+  debugLog('Created category-images directory');
 }
 
 // Configure multer for category image uploads
@@ -100,14 +108,14 @@ const upload = multer({
  * - 413: File size exceeds 5MB limit
  * - 500: Server error during upload
  */
-apiRouter.post('/upload-category-image', (req, res, next) => {
+apiRouter.post('/upload-category-image', requireAdmin, (req, res, next) => {
   // CRITICAL: Set Content-Type first to guarantee JSON response
   res.setHeader('Content-Type', 'application/json');
   
-  console.log('[UPLOAD] Received upload request');
-  console.log('[UPLOAD] Request headers:', req.headers);
-  console.log('[UPLOAD] Request method:', req.method);
-  console.log('[UPLOAD] Request URL:', req.originalUrl);
+  debugLog('[UPLOAD] Received upload request');
+  debugLog('[UPLOAD] Request headers:', req.headers);
+  debugLog('[UPLOAD] Request method:', req.method);
+  debugLog('[UPLOAD] Request URL:', req.originalUrl);
   
   upload.single('image')(req, res, (err) => {
     if (err instanceof multer.MulterError) {
@@ -132,7 +140,7 @@ apiRouter.post('/upload-category-image', (req, res, next) => {
 
     if (!req.file) {
       console.error('[UPLOAD] No file provided in request');
-      console.log('[UPLOAD] Request body keys:', Object.keys(req.body || {}));
+      debugLog('[UPLOAD] Request body keys:', Object.keys(req.body || {}));
       return res.status(400).json({
         success: false,
         error: 'No image file provided'
@@ -141,8 +149,8 @@ apiRouter.post('/upload-category-image', (req, res, next) => {
 
     // Return success with public filepath
     const filepath = `/category-images/${req.file.filename}`;
-    console.log('[UPLOAD] Success:', filepath);
-    console.log('[UPLOAD] File details:', {
+    debugLog('[UPLOAD] Success:', filepath);
+    debugLog('[UPLOAD] File details:', {
       originalname: req.file.originalname,
       mimetype: req.file.mimetype,
       size: req.file.size
@@ -176,7 +184,7 @@ apiRouter.post('/upload-category-image', (req, res, next) => {
  * - 404: File not found
  * - 500: Server error during deletion
  */
-apiRouter.post('/delete-category-image', (req, res) => {
+apiRouter.post('/delete-category-image', requireAdmin, (req, res) => {
   const { filepath } = req.body;
 
   if (!filepath) {
@@ -268,8 +276,10 @@ function getAdminTokenFromRequest(req) {
 
 apiRouter.post('/admin/login', (req, res) => {
   const code = String(req.body?.code || '').trim();
+  let expected;
+  try { expected = getAdminPanelCode(); } catch (e) { return res.status(500).json({ success: false, error: 'Configuration admin manquante sur le serveur' }); }
 
-  if (!code || code !== getAdminPanelCode()) {
+  if (!code || code !== expected) {
     return res.status(401).json({
       success: false,
       error: 'Code incorrect'
@@ -320,13 +330,9 @@ const playersJsonPath = path.join(__dirname, 'players.json');
 // Ensure players.json exists and is initialized with default data if needed
 function ensurePlayersJsonInitialized() {
   if (!fs.existsSync(playersJsonPath)) {
-    const defaultData = {
-      'Hacksaw Gaming': { color: '#101820', imagePath: '/hacksawlogo.png', players: [] },
-      'Nolimit City': { color: '#ffd100', imagePath: '/nolimitcitylogo.png', players: [] },
-      'Pragmatic Play': { color: '#ff6f00', imagePath: '/pragmaticplaylogo.png', players: [] }
-    };
+    const defaultData = getDefaultCategories();
     fs.writeFileSync(playersJsonPath, JSON.stringify(defaultData, null, 2));
-    console.log('[Server] Created default players.json');
+    debugLog('[Server] Created default players.json');
   }
 }
 
@@ -353,7 +359,7 @@ function sendPlayersJsonError(res, error, fallbackMessage) {
   });
 }
 
-apiRouter.post('/save-categories', async (req, res) => {
+apiRouter.post('/save-categories', requireAdmin, async (req, res) => {
   const categories = req.body?.categories;
 
   if (!categories || typeof categories !== 'object') {
@@ -377,7 +383,7 @@ apiRouter.post('/save-categories', async (req, res) => {
   }
 });
 
-apiRouter.post('/save-players', async (req, res) => {
+apiRouter.post('/save-players', requireAdmin, async (req, res) => {
   const players = req.body?.players;
 
   if (!players || typeof players !== 'object') {
@@ -401,7 +407,7 @@ apiRouter.post('/save-players', async (req, res) => {
   }
 });
 
-apiRouter.post('/add-category', async (req, res) => {
+apiRouter.post('/add-category', requireAdmin, async (req, res) => {
   try {
     const result = await withPlayersJsonLock(async () => {
       return playersJsonStore.addCategory(playersJsonPath, {
@@ -421,7 +427,7 @@ apiRouter.post('/add-category', async (req, res) => {
   }
 });
 
-apiRouter.post('/delete-category', async (req, res) => {
+apiRouter.post('/delete-category', requireAdmin, async (req, res) => {
   try {
     const result = await withPlayersJsonLock(async () => {
       return playersJsonStore.deleteCategory(playersJsonPath, {
@@ -439,7 +445,7 @@ apiRouter.post('/delete-category', async (req, res) => {
   }
 });
 
-apiRouter.post('/add-player', async (req, res) => {
+apiRouter.post('/add-player', requireAdmin, async (req, res) => {
   try {
     const result = await withPlayersJsonLock(async () => {
       return playersJsonStore.addPlayer(playersJsonPath, {
@@ -458,7 +464,7 @@ apiRouter.post('/add-player', async (req, res) => {
   }
 });
 
-apiRouter.post('/delete-player', async (req, res) => {
+apiRouter.post('/delete-player', requireAdmin, async (req, res) => {
   try {
     const result = await withPlayersJsonLock(async () => {
       return playersJsonStore.deletePlayer(playersJsonPath, {
@@ -539,7 +545,7 @@ apiRouter.get('/players', (req, res) => {
  *   "message": "Catégorie mise à jour"
  * }
  */
-apiRouter.post('/update-category', async (req, res) => {
+apiRouter.post('/update-category', requireAdmin, async (req, res) => {
   try {
     const { category, color, imagePath } = req.body;
     
@@ -598,7 +604,7 @@ apiRouter.post('/update-category', async (req, res) => {
  *   "message": "Joueur mis à jour"
  * }
  */
-apiRouter.post('/update-player', async (req, res) => {
+apiRouter.post('/update-player', requireAdmin, async (req, res) => {
   try {
     const { category, oldName, newName } = req.body;
     
@@ -703,5 +709,5 @@ app.get('/accueil', (req, res) => {
 
 // Démarre le serveur sur le port 3000
 app.listen(3000, () => {
-  console.log('Serveur démarré sur http://localhost:3000');
+  debugLog('Serveur démarré sur http://localhost:3000');
 });

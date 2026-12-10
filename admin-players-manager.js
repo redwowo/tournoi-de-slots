@@ -1,3 +1,7 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Admin Players Manager - Category and Player management
 class AdminPlayersManager {
   constructor() {
@@ -5,7 +9,8 @@ class AdminPlayersManager {
     this.nextPlayerId = 1;
     this.defaultCategoryColor = '#4b5563';
     this.defaultImagePath = '';
-    this.categoryDefaults = {
+    // Catégories centralisées : config/categories.js (window.TOURNOI_CATEGORIES).
+    this.categoryDefaults = (typeof window !== 'undefined' && window.TOURNOI_CATEGORIES) ? window.TOURNOI_CATEGORIES : {
       'Hacksaw Gaming': { color: '#101820', imagePath: '/hacksawlogo.png' },
       'Nolimit City': { color: '#ffd100', imagePath: '/nolimitcitylogo.png' },
       'Pragmatic Play': { color: '#ff6f00', imagePath: '/pragmaticplaylogo.png' }
@@ -154,7 +159,7 @@ class AdminPlayersManager {
         };
       });
 
-      console.log('✅ Loaded categories from Firestore:', Object.keys(categories).length);
+      debugLog('✅ Loaded categories from Firestore:', Object.keys(categories).length);
       return categories;
     } catch (error) {
       console.error('❌ Error loading categories from Firestore:', error);
@@ -185,7 +190,7 @@ class AdminPlayersManager {
         });
       });
 
-      console.log('✅ Loaded players from Firestore:', players.length);
+      debugLog('✅ Loaded players from Firestore:', players.length);
       return players;
     } catch (error) {
       console.error('❌ Error loading players from Firestore:', error);
@@ -201,7 +206,7 @@ class AdminPlayersManager {
         return null;
       }
 
-      console.log('🔄 Loading data from Firestore...');
+      debugLog('🔄 Loading data from Firestore...');
 
       // Load categories
       const categories = await this.loadCategoriesFromFirestore();
@@ -218,11 +223,11 @@ class AdminPlayersManager {
             firestoreId: player.firestoreId
           });
         } else {
-          console.warn(`⚠️ Player "${player.name}" references non-existent category "${player.category}"`);
+          console.warn(`⚠️ Player "${escapeHtml(player.name)}" references non-existent category "${escapeHtml(player.category)}"`);
         }
       });
 
-      console.log('✅ Loaded complete data from Firestore:', {
+      debugLog('✅ Loaded complete data from Firestore:', {
         categories: Object.keys(categories).length,
         totalPlayers: players.length
       });
@@ -251,12 +256,12 @@ class AdminPlayersManager {
       // If we have a firestoreId, update existing document
       if (categoryData.firestoreId) {
         await window.db.collection('categories').doc(categoryData.firestoreId).update(docData);
-        console.log('✅ Category updated in Firestore:', categoryName);
+        debugLog('✅ Category updated in Firestore:', categoryName);
       } else {
         // Create new document
         const docRef = await window.db.collection('categories').add(docData);
         categoryData.firestoreId = docRef.id;
-        console.log('✅ Category saved to Firestore:', categoryName, 'ID:', docRef.id);
+        debugLog('✅ Category saved to Firestore:', categoryName, 'ID:', docRef.id);
       }
 
       return true;
@@ -284,12 +289,12 @@ class AdminPlayersManager {
       // If we have a firestoreId, update existing document
       if (player.firestoreId) {
         await window.db.collection('players').doc(player.firestoreId).update(docData);
-        console.log('✅ Player updated in Firestore:', player.name);
+        debugLog('✅ Player updated in Firestore:', player.name);
       } else {
         // Create new document
         const docRef = await window.db.collection('players').add(docData);
         player.firestoreId = docRef.id;
-        console.log('✅ Player saved to Firestore:', player.name, 'ID:', docRef.id);
+        debugLog('✅ Player saved to Firestore:', player.name, 'ID:', docRef.id);
       }
 
       return true;
@@ -311,7 +316,7 @@ class AdminPlayersManager {
       }
 
       await window.db.collection('categories').doc(firestoreId).delete();
-      console.log('✅ Category deleted from Firestore');
+      debugLog('✅ Category deleted from Firestore');
       return true;
     } catch (error) {
       console.error('❌ Error deleting category from Firestore:', error);
@@ -331,7 +336,7 @@ class AdminPlayersManager {
       }
 
       await window.db.collection('players').doc(firestoreId).delete();
-      console.log('✅ Player deleted from Firestore');
+      debugLog('✅ Player deleted from Firestore');
       return true;
     } catch (error) {
       console.error('❌ Error deleting player from Firestore:', error);
@@ -372,12 +377,12 @@ class AdminPlayersManager {
   // Load players from localStorage or file
   async loadPlayers() {
     try {
-      console.log('🔄 AdminPlayersManager: Starting data load...');
+      debugLog('🔄 AdminPlayersManager: Starting data load...');
       
       // Try to load from Firebase first
       let firebaseData = null;
       if (window.db) {
-        console.log('✅ window.db is available, loading from Firestore...');
+        debugLog('✅ window.db is available, loading from Firestore...');
         firebaseData = await this.loadFromFirestore();
       } else {
         console.warn('⚠️ window.db is NOT available yet, skipping Firestore');
@@ -385,12 +390,12 @@ class AdminPlayersManager {
 
       // If we have Firebase data, use it
       if (firebaseData) {
-        console.log('✅ Using Firestore data as source of truth');
+        debugLog('✅ Using Firestore data as source of truth');
         this.applyNormalizedData(firebaseData);
         return;
       }
 
-      console.log('⚠️ No Firestore data found, falling back to players.json');
+      debugLog('⚠️ No Firestore data found, falling back to players.json');
 
       // Fall back to players.json
       const response = await fetch('/players.json');
@@ -401,13 +406,13 @@ class AdminPlayersManager {
         const hasModifications = localStorage.getItem('adminPlayersModified') === 'true';
 
         if (stored && hasModifications) {
-          console.log('📦 Using modified localStorage data');
+          debugLog('📦 Using modified localStorage data');
           const parsedStored = JSON.parse(stored);
           this.applyNormalizedData(parsedStored, { resave: true });
           // Sync the local modifications to Firebase
           await this.saveToFirestore();
         } else {
-          console.log('📄 Using base players.json data');
+          debugLog('📄 Using base players.json data');
           this.applyNormalizedData(baseData);
           localStorage.removeItem('adminPlayers');
           localStorage.removeItem('adminPlayersModified');
@@ -452,9 +457,8 @@ class AdminPlayersManager {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(payload || {})
       });
 
@@ -603,7 +607,7 @@ class AdminPlayersManager {
 
       adminManager.logAction({
         type: 'delete_category',
-        details: `Catégorie "${categoryName}" supprimée (${deletedPlayersCount} joueur(s))`,
+        details: `Catégorie "${escapeHtml(categoryName)}" supprimée (${deletedPlayersCount} joueur(s))`,
         categoryName: categoryName,
         playerCount: deletedPlayersCount
       });
@@ -665,7 +669,7 @@ class AdminPlayersManager {
     // Log action
     adminManager.logAction({
       type: 'add_player',
-      details: `Joueur "${trimmed}" ajouté à la catégorie "${categoryName}"`,
+      details: `Joueur "${trimmed}" ajouté à la catégorie "${escapeHtml(categoryName)}"`,
       categoryName: categoryName,
       playerName: trimmed,
       playerId: newPlayer.id
@@ -708,7 +712,7 @@ class AdminPlayersManager {
     // Log action
     adminManager.logAction({
       type: 'edit_player',
-      details: `Joueur "${oldName}" renommé en "${trimmed}" dans la catégorie "${categoryName}"`,
+      details: `Joueur "${oldName}" renommé en "${trimmed}" dans la catégorie "${escapeHtml(categoryName)}"`,
       categoryName: categoryName,
       playerName: trimmed,
       playerId: playerId
@@ -774,7 +778,7 @@ class AdminPlayersManager {
 
     adminManager.logAction({
       type: 'delete_player',
-      details: `Joueur "${player.name}" supprimé de la catégorie "${categoryName}"`,
+      details: `Joueur "${escapeHtml(player.name)}" supprimé de la catégorie "${escapeHtml(categoryName)}"`,
       categoryName: categoryName,
       playerName: player.name,
       playerId: player.id
@@ -852,7 +856,7 @@ class AdminPlayersManager {
     if (changes.length > 0) {
       adminManager.logAction({
         type: 'edit_category',
-        details: `Catégorie "${categoryName}" modifiée (${changes.join(', ')})`,
+        details: `Catégorie "${escapeHtml(categoryName)}" modifiée (${changes.join(', ')})`,
         categoryName: categoryName
       });
     }

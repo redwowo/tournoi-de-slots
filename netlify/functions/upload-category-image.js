@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const busboy = require('busboy');
+const { requireAdminNetlify } = require('../../admin-token');
 
 // Configure directory for category images
 const uploadsDir = '/tmp/category-images';
@@ -12,6 +13,8 @@ if (!fs.existsSync(uploadsDir)) {
 }
 
 exports.handler = async (event, context) => {
+  if (event.httpMethod === 'OPTIONS') { return { statusCode: 200, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' }, body: '' }; }
+  const _auth = requireAdminNetlify(event); if (_auth) return _auth;
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {

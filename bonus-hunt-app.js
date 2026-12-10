@@ -1,3 +1,7 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Bonus Hunt Application JavaScript
 // Application logic for the redesigned Bonus Hunt Tracker
 
@@ -11,18 +15,8 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 const HISTORY_STORAGE_KEY = 'bonusHuntHistory';
-const PROVIDER_ARTWORKS = {
-    'hacksaw': '/hacksawlogo.png',
-    'hacksaw gaming': '/hacksawlogo.png',
-    'pragmatic': '/pragmaticplaylogo.png',
-    'pragmatic play': '/pragmaticplaylogo.png',
-    'nolimit': '/nolimitcitylogo.png',
-    'nolimit city': '/nolimitcitylogo.png',
-    'bgaming': '/BGaminglogo.png',
-    'relax': '/slot.png',
-    'relax gaming': '/slot.png',
-    'push gaming': '/slot.png'
-};
+// Logos fournisseurs centralisés : config/categories.js (window.PROVIDER_ARTWORKS).
+const PROVIDER_ARTWORKS = (typeof window !== 'undefined' && window.PROVIDER_ARTWORKS) ? window.PROVIDER_ARTWORKS : { 'hacksaw': '/hacksawlogo.png', 'hacksaw gaming': '/hacksawlogo.png', 'pragmatic': '/pragmaticplaylogo.png', 'pragmatic play': '/pragmaticplaylogo.png', 'nolimit': '/nolimitcitylogo.png', 'nolimit city': '/nolimitcitylogo.png', 'bgaming': '/BGaminglogo.png', 'relax': '/slot.png', 'relax gaming': '/slot.png', 'push gaming': '/slot.png' };
 
 let selectedHistoryIndex = null;
 let currentHistoryList = [];
@@ -131,7 +125,7 @@ function shareSession() {
             title: 'Bonus Hunt',
             text: 'Regardez mon Bonus Hunt en cours !',
             url: shareUrl
-        }).catch(err => console.log('Erreur de partage:', err));
+        }).catch(err => debugLog('Erreur de partage:', err));
     } else {
         copyShareCode();
     }
@@ -176,14 +170,14 @@ function initializeBonusHuntFirebaseIntegration() {
             isFirebaseEnabled = BonusHuntFirebase.initialize();
 
             if (isFirebaseEnabled) {
-                console.log('Bonus Hunt Firebase integration initialized');
+                debugLog('Bonus Hunt Firebase integration initialized');
             } else {
                 console.warn('Bonus Hunt Firebase initialization failed, using localStorage only');
             }
         } catch (error) {
             console.error('Error initializing Bonus Hunt Firebase:', error);
             isFirebaseEnabled = false;
-            console.log('Falling back to localStorage mode');
+            debugLog('Falling back to localStorage mode');
         }
     } else {
         console.warn('Bonus Hunt Firebase module not loaded, using localStorage only');
@@ -287,7 +281,7 @@ function refreshLucideIcons() {
 function showToast(message, type = 'info') {
     const toastContainer = document.getElementById('toastContainer');
     if (!toastContainer) {
-        console.log(`[${type}] ${message}`);
+        debugLog(`[${type}] ${message}`);
         return;
     }
 

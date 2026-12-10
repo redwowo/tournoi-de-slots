@@ -5,12 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Gestion des Tournois</title>
     <link rel="icon" type="image/png" href="/fly.png">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles/styles-base.css">
+    <link rel="stylesheet" href="/styles/styles-modals.css">
+    <link rel="stylesheet" href="/styles/styles-random-slot.css">
+    <link rel="stylesheet" href="/styles/styles-random-slot-inputs.css">
+    <link rel="stylesheet" href="/styles/styles-tournament.css">
+    <link rel="stylesheet" href="/styles/styles-bonus-hunt.css">
+    <link rel="stylesheet" href="/styles/styles-bonus-hunt-dark.css">
+    <link rel="stylesheet" href="/styles/styles-bonus-hunt-fixes.css">
+    <link rel="stylesheet" href="/styles/styles-spectator-share.css">
     <link rel="stylesheet" href="/admin-styles.css">
     <script src="/theme-init.js"></script>
     <script src="/admin-guard.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="/config/firebase-config.js"></script>
+    <script src="/config/categories.js"></script>
+    <script src="/shared/escape-html.js"></script>
     <script src="/theme-manager.js" defer></script>
 </head>
 <body>
@@ -485,12 +496,12 @@
                                     class="admin-file-input"
                                     accept="image/*"
                                     style="display: none;"
-                                    onchange="console.log('Direct file input change triggered');"
+                                    onchange=""
                                 >
                                 <button 
                                     type="button" 
                                     class="admin-btn admin-btn-secondary" 
-                                    onclick="console.log('Button clicked'); document.getElementById('categoryImageInput').click()"
+                                    onclick="document.getElementById('categoryImageInput').click()"
                                 >
                                     📤 Télécharger
                                 </button>
@@ -558,12 +569,12 @@
                                     class="admin-file-input"
                                     accept="image/*"
                                     style="display: none;"
-                                    onchange="console.log('Direct edit file input change triggered');"
+                                    onchange=""
                                 >
                                 <button 
                                     type="button" 
                                     class="admin-btn admin-btn-secondary" 
-                                    onclick="console.log('Edit button clicked'); document.getElementById('editCategoryImageInput').click()"
+                                    onclick="document.getElementById('editCategoryImageInput').click()"
                                 >
                                     📤 Télécharger
                                 </button>
@@ -656,23 +667,20 @@
 
     <script>
       // Initialize Firebase for admin panel
-      const firebaseConfig = {
-        apiKey: "AIzaSyB6aCO2sSWT-Symbty0K83sPzVXwRQAvAk",
-        authDomain: "tournoi-de-slots.firebaseapp.com",
-        projectId: "tournoi-de-slots",
-        storageBucket: "tournoi-de-slots.appspot.com",
-        messagingSenderId: "834358073654",
-        appId: "1:834358073654:web:6d935be1322c9450e37b97",
-        measurementId: "G-MZKD5K781T"
-      };
+      const firebaseConfig = window.FIREBASE_CONFIG; // Config centralisée : /config/firebase-config.js
       firebase.initializeApp(firebaseConfig);
       window.db = firebase.firestore();
-      console.log('✅ Firebase initialized - window.db is ready:', !!window.db);
+      if (window.__DEBUG__) console.log('Firebase initialized:', !!window.db);
     </script>
     <script src="/admin-auth.js"></script>
     <script src="/admin-manager.js"></script>
     <script src="/admin-bonushunt-manager.js"></script>
     <script src="/admin-players-manager.js"></script>
-    <script src="/admin-panel.js"></script>
+    <script src="/admin/admin-init.js"></script>
+    <script src="/admin/admin-tournaments.js"></script>
+    <script src="/admin/admin-categories.js"></script>
+    <script src="/admin/admin-players.js"></script>
+    <script src="/admin/admin-purge-history.js"></script>
+    <script src="/admin/admin-bonushunts.js"></script>
 </body>
 </html>

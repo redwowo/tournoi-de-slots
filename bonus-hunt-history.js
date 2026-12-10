@@ -1,3 +1,7 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Bonus Hunt History Application
 // Fichier principal pour la page d'historique des sessions
 
@@ -93,7 +97,7 @@ function initializeHistoryApp() {
     // Vérifier Firebase
     if (typeof BonusHuntFirebase !== 'undefined' && BonusHuntFirebase.initialize()) {
         isFirebaseEnabled = true;
-        console.log('Firebase enabled for history');
+        debugLog('Firebase enabled for history');
     } else {
         console.warn('Firebase not available, using localStorage');
     }
@@ -416,7 +420,7 @@ function createSessionCard(session, index) {
     card.innerHTML = `
         <div class="session-header">
             <div>
-                <h3 class="session-name">${session.name || 'Bonus Hunt'}</h3>
+                <h3 class="session-name">${escapeHtml(session.name || 'Bonus Hunt')}</h3>
                 <p class="session-date">${formatSessionDate(session.date)}</p>
                 <p class="session-duration">Durée: ${formatDuration(session.date, session.updatedAt)}</p>
             </div>
@@ -513,7 +517,7 @@ function viewSessionDetails(sessionId) {
     
     // Pour l'instant, afficher dans une alerte (pourrait être une modal)
     const details = `
-Session: ${session.name}
+Session: ${escapeHtml(session.name)}
 Date: ${formatSessionDate(session.date)}
 Budget: ${formatCurrency(session.startingBalance)}
 Gain Total: ${formatCurrency(session.totalGain)}

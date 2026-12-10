@@ -1,18 +1,12 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Bonus Hunt Spectator Mode JavaScript
 // Real-time spectator view for bonus hunt sessions
 
-const PROVIDER_ARTWORKS = {
-    'hacksaw': '/hacksawlogo.png',
-    'hacksaw gaming': '/hacksawlogo.png',
-    'pragmatic': '/pragmaticplaylogo.png',
-    'pragmatic play': '/pragmaticplaylogo.png',
-    'nolimit': '/nolimitcitylogo.png',
-    'nolimit city': '/nolimitcitylogo.png',
-    'bgaming': '/BGaminglogo.png',
-    'relax': '/slot.png',
-    'relax gaming': '/slot.png',
-    'push gaming': '/slot.png'
-};
+// Logos fournisseurs centralisés : config/categories.js (window.PROVIDER_ARTWORKS).
+const PROVIDER_ARTWORKS = (typeof window !== 'undefined' && window.PROVIDER_ARTWORKS) ? window.PROVIDER_ARTWORKS : { 'hacksaw': '/hacksawlogo.png', 'hacksaw gaming': '/hacksawlogo.png', 'pragmatic': '/pragmaticplaylogo.png', 'pragmatic play': '/pragmaticplaylogo.png', 'nolimit': '/nolimitcitylogo.png', 'nolimit city': '/nolimitcitylogo.png', 'bgaming': '/BGaminglogo.png', 'relax': '/slot.png', 'relax gaming': '/slot.png', 'push gaming': '/slot.png' };
 
 let currentSession = null;
 let sessionListener = null;
@@ -332,10 +326,10 @@ function renderBonusResults(results, bonuses) {
 
         resultItem.innerHTML = `
             <div class="result-thumb">
-                <img src="${artwork}" alt="${result.bonusName}" loading="lazy">
+                <img src="${artwork}" alt="${escapeHtml(result.bonusName)}" loading="lazy">
             </div>
             <div class="result-info">
-                <h4>${result.bonusName}</h4>
+                <h4>${escapeHtml(result.bonusName)}</h4>
                 <div class="result-meta">
                     <span>Mise: ${parseFloat(result.stake).toFixed(2)}€</span>
                     <span>Gain: ${formatCurrency(result.gain)}</span>
@@ -448,7 +442,7 @@ function showError(message) {
 function showToast(message, type = 'info') {
     const toastContainer = document.getElementById('toastContainer');
     if (!toastContainer) {
-        console.log(`[${type}] ${message}`);
+        debugLog(`[${type}] ${message}`);
         return;
     }
 

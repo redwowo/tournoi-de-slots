@@ -1,11 +1,10 @@
 const fs = require('fs');
 const path = require('path');
+const { debugLog } = require('./shared/logger');
+const { CATEGORIES } = require('./config/categories');
 
-const CATEGORY_DEFAULTS = {
-  'Hacksaw Gaming': { color: '#101820', imagePath: '/hacksawlogo.png' },
-  'Nolimit City': { color: '#ffd100', imagePath: '/nolimitcitylogo.png' },
-  'Pragmatic Play': { color: '#ff6f00', imagePath: '/pragmaticplaylogo.png' }
-};
+// Catégories centralisées : voir config/categories.js
+const CATEGORY_DEFAULTS = CATEGORIES;
 
 function getDefaultColor(categoryName) {
   return CATEGORY_DEFAULTS[categoryName]?.color || '#4b5563';
@@ -94,18 +93,18 @@ function getGlobalMaxPlayerId(categories) {
 }
 
 function readPlayersJson(filePath) {
-  console.log('[readPlayersJson] Reading from:', filePath);
+  debugLog('[readPlayersJson] Reading from:', filePath);
   try {
     const exists = fs.existsSync(filePath);
-    console.log('[readPlayersJson] File exists:', exists);
+    debugLog('[readPlayersJson] File exists:', exists);
     if (!exists) {
       console.error('[readPlayersJson] ERROR: File does not exist!');
       throw new Error(`File not found: ${filePath}`);
     }
     const content = fs.readFileSync(filePath, 'utf8');
-    console.log('[readPlayersJson] File size:', content.length, 'characters');
+    debugLog('[readPlayersJson] File size:', content.length, 'characters');
     const parsed = JSON.parse(content);
-    console.log('[readPlayersJson] Parsed categories:', Object.keys(parsed));
+    debugLog('[readPlayersJson] Parsed categories:', Object.keys(parsed));
     return normalizeCategories(parsed);
   } catch (error) {
     console.error('[readPlayersJson] ERROR:', error.message);
@@ -114,26 +113,26 @@ function readPlayersJson(filePath) {
 }
 
 function writePlayersJson(filePath, categories) {
-  console.log('[writePlayersJson] Writing to:', filePath);
-  console.log('[writePlayersJson] Categories to write:', Object.keys(categories || {}));
+  debugLog('[writePlayersJson] Writing to:', filePath);
+  debugLog('[writePlayersJson] Categories to write:', Object.keys(categories || {}));
   try {
     const normalized = normalizeCategories(categories);
-    console.log('[writePlayersJson] Normalized categories:', Object.keys(normalized));
+    debugLog('[writePlayersJson] Normalized categories:', Object.keys(normalized));
     
     const dir = path.dirname(filePath);
-    console.log('[writePlayersJson] Directory:', dir);
+    debugLog('[writePlayersJson] Directory:', dir);
     
     const tempPath = path.join(dir, `${path.basename(filePath)}.tmp`);
-    console.log('[writePlayersJson] Temp path:', tempPath);
+    debugLog('[writePlayersJson] Temp path:', tempPath);
 
     const jsonString = JSON.stringify(normalized, null, 2);
-    console.log('[writePlayersJson] JSON size:', jsonString.length, 'characters');
+    debugLog('[writePlayersJson] JSON size:', jsonString.length, 'characters');
     
     fs.writeFileSync(tempPath, `${jsonString}\n`, 'utf8');
-    console.log('[writePlayersJson] Temp file written');
+    debugLog('[writePlayersJson] Temp file written');
     
     fs.renameSync(tempPath, filePath);
-    console.log('[writePlayersJson] ✓ File renamed to final path');
+    debugLog('[writePlayersJson] ✓ File renamed to final path');
 
     return normalized;
   } catch (error) {
@@ -187,17 +186,17 @@ function savePlayers(filePath, playersByCategory) {
 }
 
 function addCategory(filePath, { categoryName, color, imagePath } = {}) {
-  console.log('[addCategory] Starting...');
-  console.log('[addCategory] filePath:', filePath);
-  console.log('[addCategory] categoryName:', categoryName);
-  console.log('[addCategory] color:', color);
-  console.log('[addCategory] imagePath:', imagePath);
+  debugLog('[addCategory] Starting...');
+  debugLog('[addCategory] filePath:', filePath);
+  debugLog('[addCategory] categoryName:', categoryName);
+  debugLog('[addCategory] color:', color);
+  debugLog('[addCategory] imagePath:', imagePath);
   
   const categories = readPlayersJson(filePath);
-  console.log('[addCategory] Current categories:', Object.keys(categories));
+  debugLog('[addCategory] Current categories:', Object.keys(categories));
   
   const trimmed = String(categoryName || '').trim();
-  console.log('[addCategory] Trimmed name:', trimmed);
+  debugLog('[addCategory] Trimmed name:', trimmed);
 
   if (!trimmed) {
     console.error('[addCategory] ERROR: Category name is empty');
@@ -218,10 +217,10 @@ function addCategory(filePath, { categoryName, color, imagePath } = {}) {
     imagePath: imagePath || getDefaultImagePath(trimmed),
     players: []
   };
-  console.log('[addCategory] Category created:', trimmed);
+  debugLog('[addCategory] Category created:', trimmed);
 
   writePlayersJson(filePath, categories);
-  console.log('[addCategory] ✓ Category saved');
+  debugLog('[addCategory] ✓ Category saved');
   return { categoryName: trimmed };
 }
 

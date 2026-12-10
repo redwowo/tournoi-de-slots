@@ -1,3 +1,7 @@
+// Correctif sécurité/nettoyage : escapeHtml et debugLog partagés (shared/escape-html.js, shared/logger.js).
+// Repli local si les scripts partagés n'ont pas été chargés avant ce fichier.
+if (typeof escapeHtml === 'undefined') { var escapeHtml = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }; }
+if (typeof debugLog === 'undefined') { var debugLog = function () { if (typeof window !== 'undefined' && window.__DEBUG__) { console.log.apply(console, arguments); } }; }
 // Admin Manager - Tournament management, purge, and history
 class AdminManager {
   constructor() {
@@ -114,10 +118,10 @@ class AdminManager {
         type: 'delete',
         tournamentId: tournamentId,
         tournamentName: tournament.name,
-        details: `Tournoi "${tournament.name}" supprimé`
+        details: `Tournoi "${escapeHtml(tournament.name)}" supprimé`
       });
 
-      showAdminToast('Succès', `Tournoi "${tournament.name}" supprimé avec succès`, 'success');
+      showAdminToast('Succès', `Tournoi "${escapeHtml(tournament.name)}" supprimé avec succès`, 'success');
       return true;
     } catch (error) {
       console.error('Error deleting tournament:', error);
@@ -148,7 +152,7 @@ class AdminManager {
         type: 'update',
         tournamentId: tournamentId,
         tournamentName: tournament.name,
-        details: `Tournoi "${oldName}" renommé en "${tournament.name}"`
+        details: `Tournoi "${oldName}" renommé en "${escapeHtml(tournament.name)}"`
       });
 
       showAdminToast('Succès', 'Tournoi mis à jour avec succès', 'success');
@@ -551,6 +555,14 @@ function showAdminToast(title, message, type = 'info') {
 
 // Global instance
 const adminManager = new AdminManager();
+
+// Pont global : admin-panel.html appelle exportSelectedTournaments() en onclick.
+// Sans cette fonction globale, le clic sur « Exporter » levait ReferenceError
+// (la méthode n'existait que sur l'instance AdminManager). Correctif apporté
+// pendant le découpage : bug préexistant, détecté par tests/split-regression.test.js.
+function exportSelectedTournaments() {
+  return adminManager.exportSelectedTournaments();
+}
 
 // Add styles for toast
 const toastStyles = `

@@ -1,0 +1,753 @@
+/* styles.css — découpé : partie 2/9 (modales, confirmation, réinitialisation, résultats) — ordre de chargement à respecter, voir README_DECOUPAGE.md */
+/* Elimination history modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--overlay-bg);
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.modal-description {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.elimination-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.elimination-item {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.elimination-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.eliminated-player {
+  font-weight: bold;
+  color: var(--eliminated-color);
+}
+
+.elimination-round {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--item-bg);
+  border-radius: 0.25rem;
+}
+
+.elimination-details {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.elimination-time {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+  margin-top: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: var(--item-bg);
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+    max-width: 100%;
+  }
+
+  .bracket {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .round {
+    width: 100%;
+    align-items: center;
+  }
+
+  .match-wrapper {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .connector {
+    display: none;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .player-btn.waiting::after {
+    position: static;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .theme-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .elimination-modal-content {
+    width: 95%;
+    max-height: 90vh;
+    padding: 1.5rem;
+  }
+}
+
+.input-error {
+  border: 2px solid #ef4444;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0) scale(1);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px) scale(0.98);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px) scale(0.98);
+  }
+}
+
+/* Confirmation dialog */
+.confirm-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  z-index: 9999;
+  max-width: 400px;
+  width: 90%;
+}
+
+.confirm-dialog-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.confirm-dialog-message {
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+}
+
+.confirm-dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+/* Reset dialog */
+.reset-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  z-index: 9999;
+  max-width: 400px;
+  width: 90%;
+}
+
+.reset-dialog-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.reset-dialog-message {
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+}
+
+.reset-dialog-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.shuffle-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dice-icon {
+  width: 18px; /* Ajustable selon la taille souhaitée */
+  height: 18px;
+  position: relative;
+  top: 4px;
+}
+
+#launchDraw {
+  margin-top: 1rem;
+  padding-top: 12px; /* Augmente ou diminue pour équilibrer */
+  padding-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Panneau des résultats précédents */
+.previous-winners-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.previous-winners-btn:hover {
+  background-color: var(--item-bg);
+}
+
+.previous-winners-btn .trophy-icon {
+  color: gold;
+  font-size: 1.25rem;
+  margin: 0;
+  display: inline;
+}
+
+/* Bouton historique des éliminations */
+.elimination-history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.elimination-history-btn:hover {
+  background-color: var(--item-bg);
+}
+
+.elimination-history-btn .history-icon {
+  font-size: 1.25rem;
+  margin: 0;
+  display: inline;
+}
+
+/* Modal des gagnants précédents */
+.winners-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.winners-modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--overlay-bg);
+}
+
+.winners-modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.winners-modal-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.winners-modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.winners-modal-title .trophy-icon {
+  color: gold;
+  font-size: 1.75rem;
+  margin: 0;
+  display: inline;
+}
+
+.winners-modal-description {
+  color: var(--muted-text);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.winners-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+}
+
+.winners-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.winners-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.winner-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background-color: var(--item-bg);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.winner-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.winner-trophy {
+  margin-right: 0.75rem;
+  color: gold;
+  font-size: 1.5rem;
+}
+
+.winner-info {
+  flex: 1;
+  text-align: left;
+}
+
+.winner-name {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.winner-date {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.no-winners {
+  padding: 2rem;
+  color: var(--muted-text);
+  font-style: italic;
+  text-align: center;
+  font-size: 1.1rem;
+  background-color: var(--item-bg);
+  border-radius: 0.5rem;
+  border: 1px dashed var(--border-color);
+}
+
+/* Modal de l'historique des éliminations */
+.elimination-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.elimination-modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--overlay-bg);
+  cursor: pointer;
+}
+
+.elimination-modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.elimination-modal-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.elimination-modal-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.elimination-modal-title .history-icon {
+  font-size: 1.75rem;
+  margin: 0;
+  display: inline;
+}
+
+.elimination-modal-description {
+  color: var(--muted-text);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.elimination-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+}
+
+.elimination-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+/* Bouton d'annulation de match */
+.undo-match-btn {
+  background-color: var(--warning-color);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.undo-match-btn:hover {
+  background-color: #e69009;
+}
+
+.undo-match-btn:disabled {
+  background-color: #d1d5db;
+  cursor: not-allowed;
+}
+
+.undo-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+/* Confirmation d'annulation */
+.undo-confirm-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  z-index: 9999;
+  max-width: 450px;
+  width: 90%;
+}
+
+.undo-confirm-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--warning-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.undo-confirm-message {
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.undo-confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-warning {
+  background-color: var(--warning-color);
+}
+
+.btn-warning:hover {
+  background-color: #e69009;
+}
+
+.score-inputs {
+  display: flex;
+  gap: 0.22rem;
+  margin-top: 0.22rem;
+  margin-bottom: 0.22rem;
+  justify-content: center;
+}
+
+.score-inputs input {
+  padding: 0.20rem;
+  width: 30px;
+  font-size: 1rem;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.score-separator {
+  display: flex;
+  align-items: center;
+  color: var(--muted-text);
+}
+
+.score-display {
+  font-size: 1.1rem;
+  color: var(--muted-text);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.score-note {
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  text-align: center;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  font-style: italic;
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.22rem;
+  margin-bottom: 0.22rem;
+  background-color: var(--item-bg);
+  border-radius: 0.25rem;
+  padding: 0.22rem 0.75rem;
+  border: 1px solid var(--border-color);
+}
+
+.score-box-label {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+  margin-bottom: 0.25rem;
+}
+
+.score-box-value {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Styles pour la catégorie */
+.category-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  color: var(--category-text);
+  margin-left: 0.5rem;
+}
+
+.category-badge.hacksaw {
+  background-color: var(--hacksaw-category-bg);
+}
+
+.category-badge.nolimit {
+  background-color: var(--nolimit-category-bg);
+}
+
+.category-badge.pragmatic {
+  background-color: var(--pragmatic-category-bg);
+}
+
+.category-badge.bgaming {
+  background-color: var(--bgaming-category-bg);
+}
+
+/* New branded category badge for player list */
+.category-badge-branded {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  color: white;
+  margin-left: 0.5rem;
+}
+
+.category-badge-logo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.category-badge-initials {
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
