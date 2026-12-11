@@ -29,39 +29,36 @@ window.TournamentApp = {
 }
 
 // Ajouter cette fonction après la déclaration de TournamentApp
-// Mapping des machines vers leurs URLs
+// Mapping des machines vers leurs URLs Gamdom.
+// Format Gamdom vérifié le 2026-12-11 :
+// https://gamdom.com/casino/<machine>-<provider>
+// ex. le-bandit-hacksaw-gaming, gates-of-olympus-pragmatic-play,
+// fire-in-the-hole-4-nolimit-city. Le & et les apostrophes disparaissent
+// (Hold & Win -> hold-win, Loki's Riches -> lokis-riches).
 function getMachineURL(machineName, category) {
-  // Format de base pour les URLs
-  const baseURL = "https://howl.gg/slots/"
+  const baseURL = "https://gamdom.com/casino/"
 
-  // Déterminer le préfixe en fonction de la catégorie
-  let prefix = ""
+  // Suffixe provider selon la catégorie
+  let suffix = ""
   if (category === "Hacksaw Gaming") {
-    prefix = "hacksaw-gaming-"
+    suffix = "-hacksaw-gaming"
   } else if (category === "Nolimit City") {
-    prefix = "nolimit-city-"
+    suffix = "-nolimit-city"
   } else if (category === "Pragmatic Play") {
-    prefix = "pragmatic-play-"
+    suffix = "-pragmatic-play"
   }
 
-  // Formater le nom de la machine pour l'URL
-  // Supprimer le symbole ® et convertir en minuscules avec tirets
-  const formattedName = machineName.replace(/®/g, "").toLowerCase().replace(/\s+/g, "-")
+  // Formater le nom de la machine pour l'URL (slug Gamdom)
+  const formattedName = String(machineName || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/®/g, "")
+    .replace(/['’]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
 
-  // Cas spéciaux pour certaines machines qui pourraient avoir une URL différente
-  const specialCases = {
-    "le-bandit": "hacksaw-gaming-le-bandit",
-    "le-viking": "hacksaw-gaming-le-viking",
-    "le-pharaoh": "hacksaw-gaming-le-pharaoh",
-    // Ajoutez d'autres cas spéciaux ici si nécessaire
-  }
-
-  if (specialCases[formattedName]) {
-    return baseURL + specialCases[formattedName]
-  }
-
-  // URL standard
-  return baseURL + prefix + formattedName
+  return baseURL + formattedName + suffix
 }
 
 // ===== FONCTIONS DE CHARGEMENT DES MACHINES =====
