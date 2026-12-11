@@ -4,6 +4,374 @@
     "imagePath": "/hacksawlogo.png",
     "players": [
       {
+        "id": 118,
+        "name": "HACKED Hand of Anubis"
+      },
+      {
+        "id": 119,
+        "name": "Red Hot Chili Clovers"
+      },
+      {
+        "id": 120,
+        "name": "Le Santa Hold & Win"
+      },
+      {
+        "id": 121,
+        "name": "Hellmageddon"
+      },
+      {
+        "id": 122,
+        "name": "Le Gift Grabber"
+      },
+      {
+        "id": 123,
+        "name": "Croco Clover"
+      },
+      {
+        "id": 124,
+        "name": "Ghost Vision"
+      },
+      {
+        "id": 125,
+        "name": "Marlin Masters: Frozen Frenzy"
+      },
+      {
+        "id": 126,
+        "name": "Willy Wildwing"
+      },
+      {
+        "id": 127,
+        "name": "Buried by Night"
+      },
+      {
+        "id": 128,
+        "name": "Supernova Shooting Stars"
+      },
+      {
+        "id": 129,
+        "name": "Le Clubber"
+      },
+      {
+        "id": 130,
+        "name": "3 Adventures of Alice Hold & Win"
+      },
+      {
+        "id": 131,
+        "name": "Epic SixSixSix"
+      },
+      {
+        "id": 132,
+        "name": "Coffee Dealer"
+      },
+      {
+        "id": 133,
+        "name": "The Jade Path Hold & Win"
+      },
+      {
+        "id": 134,
+        "name": "Wicked Grin"
+      },
+      {
+        "id": 135,
+        "name": "Demonic Dolls"
+      },
+      {
+        "id": 136,
+        "name": "Le Vampire"
+      },
+      {
+        "id": 137,
+        "name": "Dr Zappo"
+      },
+      {
+        "id": 138,
+        "name": "3 Magic Piggy Banks Hold & Win"
+      },
+      {
+        "id": 139,
+        "name": "Fist of Destruction Megamultiplier"
+      },
+      {
+        "id": 140,
+        "name": "Le Bandit Hold & Win"
+      },
+      {
+        "id": 141,
+        "name": "Great Game Serengeti"
+      },
+      {
+        "id": 142,
+        "name": "Tres Piñatas Hold & Win"
+      },
+      {
+        "id": 143,
+        "name": "Minted Mike"
+      },
+      {
+        "id": 144,
+        "name": "Arizona James and The Lost Relics"
+      },
+      {
+        "id": 145,
+        "name": "Supernova Galaxy Orbs Hold & Win"
+      },
+      {
+        "id": 146,
+        "name": "Epic Ze Zeus"
+      },
+      {
+        "id": 147,
+        "name": "Cash Crooks"
+      },
+      {
+        "id": 148,
+        "name": "Max Win Machine"
+      },
+      {
+        "id": 149,
+        "name": "Supreme Zeus"
+      },
+      {
+        "id": 150,
+        "name": "Marlin Masters OG"
+      },
+      {
+        "id": 151,
+        "name": "Dead by Noon"
+      },
+      {
+        "id": 152,
+        "name": "Le Prechaun"
+      },
+      {
+        "id": 153,
+        "name": "Grug Make Fire"
+      },
+      {
+        "id": 154,
+        "name": "Le Sortudo"
+      },
+      {
+        "id": 155,
+        "name": "Aliens Among Us"
+      },
+      {
+        "id": 156,
+        "name": "Death Becomes You"
+      },
+      {
+        "id": 157,
+        "name": "Nitro Nights"
+      },
+      {
+        "id": 158,
+        "name": "Dandy Diamonds"
+      },
+      {
+        "id": 159,
+        "name": "Great Game Rockies"
+      },
+      {
+        "id": 160,
+        "name": "Le Hooligan"
+      },
+      {
+        "id": 161,
+        "name": "Rise of Fortuna"
+      },
+      {
+        "id": 162,
+        "name": "3 Cursed Chests: Hold & Win"
+      },
+      {
+        "id": 163,
+        "name": "Red Rascal"
+      },
+      {
+        "id": 164,
+        "name": "Sand and Ashes"
+      },
+      {
+        "id": 165,
+        "name": "Le Digger"
+      },
+      {
+        "id": 166,
+        "name": "Magic Piggy OG"
+      },
+      {
+        "id": 167,
+        "name": "Dynasty of Death"
+      },
+      {
+        "id": 168,
+        "name": "Marlin Masters: Atlantis"
+      },
+      {
+        "id": 169,
+        "name": "Power of Ten"
+      },
+      {
+        "id": 170,
+        "name": "Munchy Milo"
+      },
+      {
+        "id": 171,
+        "name": "Epic Bullets and Bounty"
+      },
+      {
+        "id": 172,
+        "name": "Le Bunny"
+      },
+      {
+        "id": 173,
+        "name": "Dusk Princess"
+      },
+      {
+        "id": 174,
+        "name": "Eternal Duel"
+      },
+      {
+        "id": 175,
+        "name": "Dark Spiral"
+      },
+      {
+        "id": 176,
+        "name": "Hot Ross"
+      },
+      {
+        "id": 177,
+        "name": "Superstar Sevens"
+      },
+      {
+        "id": 178,
+        "name": "Zeus Ze Zecond"
+      },
+      {
+        "id": 179,
+        "name": "Le Fisherman"
+      },
+      {
+        "id": 180,
+        "name": "Pray for Six"
+      },
+      {
+        "id": 181,
+        "name": "Deal With Death"
+      },
+      {
+        "id": 182,
+        "name": "Circle of Life"
+      },
+      {
+        "id": 183,
+        "name": "Smoking Dragon"
+      },
+      {
+        "id": 184,
+        "name": "Toshi Ways Club"
+      },
+      {
+        "id": 185,
+        "name": "Donny and Danny"
+      },
+      {
+        "id": 186,
+        "name": "Jaws of Justice"
+      },
+      {
+        "id": 187,
+        "name": "Army of Ares"
+      },
+      {
+        "id": 188,
+        "name": "Le Santa"
+      },
+      {
+        "id": 189,
+        "name": "Spear of Athena"
+      },
+      {
+        "id": 190,
+        "name": "Steamrunners"
+      },
+      {
+        "id": 191,
+        "name": "Le Cowboy"
+      },
+      {
+        "id": 192,
+        "name": "Sun Princess"
+      },
+      {
+        "id": 193,
+        "name": "The Count"
+      },
+      {
+        "id": 194,
+        "name": "Bash Bros"
+      },
+      {
+        "id": 195,
+        "name": "The Wildwood Curse"
+      },
+      {
+        "id": 196,
+        "name": "Chaos Crew 3"
+      },
+      {
+        "id": 197,
+        "name": "Stormborn"
+      },
+      {
+        "id": 198,
+        "name": "Le Zeus"
+      },
+      {
+        "id": 199,
+        "name": "Tiger Legends"
+      },
+      {
+        "id": 200,
+        "name": "Miami Mayhem"
+      },
+      {
+        "id": 201,
+        "name": "Bullets and Bounty"
+      },
+      {
+        "id": 202,
+        "name": "Marlin Masters: The Big Haul"
+      },
+      {
+        "id": 203,
+        "name": "Rainbow Princess"
+      },
+      {
+        "id": 204,
+        "name": "Aiko and the Wind Spirit"
+      },
+      {
+        "id": 205,
+        "name": "The Luxe"
+      },
+      {
+        "id": 206,
+        "name": "Eye of Medusa"
+      },
+      {
+        "id": 207,
+        "name": "Invictus"
+      },
+      {
+        "id": 208,
+        "name": "Le King"
+      },
+      {
+        "id": 209,
+        "name": "Fred's Food Truck"
+      },
+      {
         "id": 1,
         "name": "Booze Bash"
       },
@@ -478,6 +846,126 @@
     "imagePath": "/nolimitcitylogo.png",
     "players": [
       {
+        "id": 96,
+        "name": "Fire In The Hole 4"
+      },
+      {
+        "id": 97,
+        "name": "Six Feet Under"
+      },
+      {
+        "id": 98,
+        "name": "Gator Hunters 2"
+      },
+      {
+        "id": 99,
+        "name": "Ding Dong Death"
+      },
+      {
+        "id": 100,
+        "name": "Duck Hunters 2"
+      },
+      {
+        "id": 101,
+        "name": "Outsourced 2: Balkan Engineering"
+      },
+      {
+        "id": 102,
+        "name": "AFK Airport Security"
+      },
+      {
+        "id": 103,
+        "name": "Soaked By Seamen"
+      },
+      {
+        "id": 104,
+        "name": "Tanked 3: First Blood 2"
+      },
+      {
+        "id": 105,
+        "name": "True Grit Redemption 2"
+      },
+      {
+        "id": 106,
+        "name": "Tombstone Begins"
+      },
+      {
+        "id": 107,
+        "name": "San Quentin Manhunt"
+      },
+      {
+        "id": 108,
+        "name": "Punk Rocker 3"
+      },
+      {
+        "id": 109,
+        "name": "Catfish Hunters"
+      },
+      {
+        "id": 110,
+        "name": "The Crypt 2"
+      },
+      {
+        "id": 111,
+        "name": "Supersized"
+      },
+      {
+        "id": 112,
+        "name": "Golden Shower"
+      },
+      {
+        "id": 113,
+        "name": "Duck Hunters: Happy Hour"
+      },
+      {
+        "id": 114,
+        "name": "Das xBoot 2wei!"
+      },
+      {
+        "id": 115,
+        "name": "Crazy Ex-Girlfriend"
+      },
+      {
+        "id": 116,
+        "name": "Bizarre"
+      },
+      {
+        "id": 117,
+        "name": "Disorder"
+      },
+      {
+        "id": 118,
+        "name": "Bangkok Hilton"
+      },
+      {
+        "id": 119,
+        "name": "Breakout"
+      },
+      {
+        "id": 120,
+        "name": "Dead Men Walking"
+      },
+      {
+        "id": 121,
+        "name": "Gator Hunters"
+      },
+      {
+        "id": 122,
+        "name": "Seamen"
+      },
+      {
+        "id": 123,
+        "name": "Tsar Wars"
+      },
+      {
+        "id": 124,
+        "name": "Brute Force: Alien Onslaught"
+      },
+      {
+        "id": 125,
+        "name": "Flight Mode"
+      },
+      {
         "id": 1,
         "name": "Tractor Beam"
       },
@@ -888,6 +1376,10 @@
         "name": "Angel vs Sinner"
       },
       {
+        "id": 109,
+        "name": "Argonauts"
+      },
+      {
         "id": 7,
         "name": "Aztec Gems Megaways"
       },
@@ -908,6 +1400,10 @@
         "name": "Bandit Megaways"
       },
       {
+        "id": 110,
+        "name": "Big Bass Blast"
+      },
+      {
         "id": 12,
         "name": "Big Bass Bonanza 1000"
       },
@@ -920,12 +1416,48 @@
         "name": "Big Bass Boxing Bonus Round"
       },
       {
+        "id": 111,
+        "name": "Big Bass Christmas Blast 1000"
+      },
+      {
+        "id": 112,
+        "name": "Big Bass Christmas Frozen Lake"
+      },
+      {
+        "id": 113,
+        "name": "Big Bass Cluster Catch"
+      },
+      {
+        "id": 114,
+        "name": "Big Bass Football Bonanza"
+      },
+      {
         "id": 15,
         "name": "Big Bass Halloween 2"
       },
       {
+        "id": 115,
+        "name": "Big Bass Halloween Splash 1000"
+      },
+      {
+        "id": 116,
+        "name": "Big Bass Raceday Repeat"
+      },
+      {
+        "id": 117,
+        "name": "Big Bass Reel Repeat"
+      },
+      {
         "id": 16,
         "name": "Big Bass Return to the Races"
+      },
+      {
+        "id": 118,
+        "name": "Big Bass Trophy Catch"
+      },
+      {
+        "id": 119,
+        "name": "Big Bass Vegas 1000"
       },
       {
         "id": 17,
@@ -968,12 +1500,24 @@
         "name": "Chests of Cai Shen"
       },
       {
+        "id": 120,
+        "name": "Chronos Sands of Eternity"
+      },
+      {
         "id": 27,
         "name": "Congo Cash XL"
       },
       {
+        "id": 121,
+        "name": "Coven Rising"
+      },
+      {
         "id": 28,
         "name": "Crank It Up"
+      },
+      {
+        "id": 122,
+        "name": "CULT."
       },
       {
         "id": 29,
@@ -982,6 +1526,10 @@
       {
         "id": 30,
         "name": "Dragon King Hot Pots"
+      },
+      {
+        "id": 123,
+        "name": "Duel of Night & Day"
       },
       {
         "id": 31,
@@ -1020,6 +1568,10 @@
         "name": "Fonzos Feline Fortunes"
       },
       {
+        "id": 124,
+        "name": "Forever Split Megaways"
+      },
+      {
         "id": 40,
         "name": "Forging Wilds"
       },
@@ -1028,8 +1580,28 @@
         "name": "Fortune Hitn Roll"
       },
       {
+        "id": 125,
+        "name": "Fortune of Olympus"
+      },
+      {
+        "id": 126,
+        "name": "Freya 1000"
+      },
+      {
+        "id": 127,
+        "name": "Gates of Gatot Kaca Super Scatter"
+      },
+      {
         "id": 42,
         "name": "Gates of Hades"
+      },
+      {
+        "id": 128,
+        "name": "Gates of Olympus 2500"
+      },
+      {
+        "id": 129,
+        "name": "Gates of Olympus POP"
       },
       {
         "id": 43,
@@ -1044,12 +1616,24 @@
         "name": "Gem Elevator"
       },
       {
+        "id": 130,
+        "name": "Genie Triple Wish!"
+      },
+      {
         "id": 46,
         "name": "Greedy Fortune Pig"
       },
       {
         "id": 47,
         "name": "Hand of Midas 2"
+      },
+      {
+        "id": 131,
+        "name": "Happy Nets"
+      },
+      {
+        "id": 132,
+        "name": "Helios – Triple Sun"
       },
       {
         "id": 48,
@@ -1060,6 +1644,10 @@
         "name": "Hot to Burn 7 Deadly Free Spins"
       },
       {
+        "id": 133,
+        "name": "Hot Tuna"
+      },
+      {
         "id": 50,
         "name": "Irish Crown"
       },
@@ -1068,8 +1656,20 @@
         "name": "Jackpot Hunter"
       },
       {
+        "id": 134,
+        "name": "Jade Legends"
+      },
+      {
         "id": 52,
         "name": "Jelly Candy"
+      },
+      {
+        "id": 135,
+        "name": "Jelly Express"
+      },
+      {
+        "id": 136,
+        "name": "Jewels of Ra"
       },
       {
         "id": 53,
@@ -1090,6 +1690,10 @@
       {
         "id": 57,
         "name": "Jumbo Safari"
+      },
+      {
+        "id": 137,
+        "name": "Killer Night"
       },
       {
         "id": 58,
@@ -1168,6 +1772,14 @@
         "name": "Oodles of Noodles"
       },
       {
+        "id": 138,
+        "name": "Oracle of Gold"
+      },
+      {
+        "id": 139,
+        "name": "Pelican Payday"
+      },
+      {
         "id": 77,
         "name": "Penguins Christmas Party Time"
       },
@@ -1208,6 +1820,10 @@
         "name": "Samurai Code"
       },
       {
+        "id": 140,
+        "name": "Santa's Slay"
+      },
+      {
         "id": 87,
         "name": "Santas Xmas Rush"
       },
@@ -1220,16 +1836,88 @@
         "name": "Sleeping Dragon"
       },
       {
+        "id": 141,
+        "name": "Spellmaster"
+      },
+      {
+        "id": 142,
+        "name": "Starlight Princess POP"
+      },
+      {
+        "id": 143,
+        "name": "Starlight Princess Super Scatter"
+      },
+      {
+        "id": 144,
+        "name": "Steamin' Reels"
+      },
+      {
+        "id": 145,
+        "name": "Sugar Megarush"
+      },
+      {
+        "id": 146,
+        "name": "Sugar Rush Super Scatter"
+      },
+      {
         "id": 90,
         "name": "Sumo Supreme Megaways"
+      },
+      {
+        "id": 147,
+        "name": "Super Gummy Strike"
+      },
+      {
+        "id": 148,
+        "name": "Super Serge"
+      },
+      {
+        "id": 149,
+        "name": "Sweet Bonanza 2500"
+      },
+      {
+        "id": 150,
+        "name": "Sweet Bonanza POP"
+      },
+      {
+        "id": 151,
+        "name": "Sweet Bonanza Super Scatter"
+      },
+      {
+        "id": 152,
+        "name": "Sweet Bonanza Xmas 2500"
+      },
+      {
+        "id": 153,
+        "name": "Sweet Burst"
+      },
+      {
+        "id": 154,
+        "name": "Sweet Craze"
+      },
+      {
+        "id": 155,
+        "name": "Sweet Fiesta Super Scatter"
       },
       {
         "id": 91,
         "name": "Sweet Kingdom"
       },
       {
+        "id": 156,
+        "name": "Sweet Rush Bonanza"
+      },
+      {
         "id": 92,
         "name": "Temple Guardians"
+      },
+      {
+        "id": 157,
+        "name": "The Big Dog House"
+      },
+      {
+        "id": 158,
+        "name": "The Dog House Megaways 1000"
       },
       {
         "id": 93,
@@ -1246,6 +1934,10 @@
       {
         "id": 96,
         "name": "Touro Sortudo"
+      },
+      {
+        "id": 159,
+        "name": "Triple Hop Pots"
       },
       {
         "id": 97,
@@ -1276,6 +1968,10 @@
         "name": "Wild Wild Pearls"
       },
       {
+        "id": 160,
+        "name": "Wild Wild Riches Returns"
+      },
+      {
         "id": 104,
         "name": "Wild Wildebeest Wins"
       },
@@ -1284,16 +1980,40 @@
         "name": "Wisdom of Athena 1000"
       },
       {
+        "id": 161,
+        "name": "Wisdom of Athena 1000 Xmas"
+      },
+      {
         "id": 106,
         "name": "Witch Heart Megaways"
+      },
+      {
+        "id": 162,
+        "name": "Wolf Gold 4 Pack"
       },
       {
         "id": 107,
         "name": "Wolf Gold Ultimate"
       },
       {
+        "id": 163,
+        "name": "Xmas Guardians Megaways"
+      },
+      {
         "id": 108,
         "name": "Yeti Quest"
+      },
+      {
+        "id": 164,
+        "name": "Zeus vs Hades POP"
+      },
+      {
+        "id": 165,
+        "name": "Zeus vs Typhon"
+      },
+      {
+        "id": 166,
+        "name": "Zombie School Megaways"
       }
     ]
   }
